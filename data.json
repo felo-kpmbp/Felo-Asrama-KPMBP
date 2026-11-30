@@ -3,14 +3,23 @@
   "kolej": "Kolej Profesional MARA Bandar Penawar",
   "singkatan": "KPMBP",
   "asrama": "Asrama Pelajar KPMBP",
-  "kemaskini": "2026-11-30",
-  "contoh": true,
+  "kemaskini": "2026-12-01",
+  "contoh": false,
   "pin": "1234",
   "sesi": "Sesi 3 2026/2027",
   "syifKerja": "5.00 petang - 7.59 pagi",
   "syifMinggu": "24 jam"
  },
  "pengumuman": [
+  {
+   "id": "p7",
+   "tajuk": "Peraturan Asrama dan Kawasan Kolej dikemas kini",
+   "isi": "Peraturan Asrama dan Kawasan Kolej KPMBP (kemas kini 30 November 2026) kini boleh dibaca sepenuhnya di menu Peraturan, termasuk had masa penting, etika pakaian outing, barang yang dibenarkan dan dilarang, serta senarai denda.",
+   "tahap": "penting",
+   "tarikh": "2026-12-01",
+   "tamat": "2026-12-31",
+   "pin": true
+  },
   {
    "id": "p5",
    "tajuk": "Borang e-Klinik Pelajar KPMBP",
@@ -841,9 +850,188 @@
   "keluar": "",
   "maklumbalas": "",
   "klinik": "https://form.jotform.com/eklinikkpmbp/eklinik-pelajar-kpmbp",
-  "pulangAwal": "borang/Borang-Pulang-Bermalam-Awal.pdf"
+  "pulangAwal": "borang/Borang-Pulang-Bermalam-Awal.pdf",
+  "peraturanPdf": "dokumen/Peraturan-Asrama-KPMBP.pdf"
  },
  "peraturan": [
+  {
+   "kategori": "Pengurusan asrama dan pihak untuk dihubungi",
+   "item": [
+    "Asrama diuruskan oleh **Unit Felo** dan **Unit Asrama**, dibantu oleh **Ketua Aras / Emergency Response Team (ERT)** di setiap aras.",
+    "Unit Felo: Isnin hingga Jumaat 5.00 petang hingga 7.59 pagi; Sabtu dan Ahad 24 jam. Bertanggungjawab terhadap kebajikan dan disiplin pelajar: rondaan bilik, aras, blok dan persekitaran kolej; mengawal selia penghuni; mengambil tindakan ke atas kes disiplin, pelajar sakit, kemalangan, kecemasan dan kematian.",
+    "Pengurusan KPMBP / Unit Asrama: urusan pelajar pada jam 8.00 pagi hingga 5.00 petang. Pejabat Unit Asrama terletak di **tingkat atas kafe**.",
+    "Ketua Aras menghuni **bilik 06/07** setiap aras, menyampaikan maklumat terkini dan laporan kerosakan.",
+    "Anggota ERT: 2 orang setiap aras, lantikan tetap 2 tahun, bertanggungjawab ketika kecemasan.",
+    "Pelajar **wajib menyertai kumpulan WhatsApp aras** masing-masing dan menyimpan nombor semua felo. Jadual felo bertugas diedarkan melalui kumpulan aras."
+   ]
+  },
+  {
+   "kategori": "Kuasa kakitangan kolej",
+   "item": [
+    "Semua pegawai dan kakitangan kolej boleh menasihati atau menyoal pelajar yang disyaki melanggar peraturan, membuat aduan, atau mengeluarkan notis kompaun/denda jika diberi kuasa (Perenggan 86).",
+    "Ketua Felo boleh mengeluarkan **perintah atau arahan**, secara lisan atau bertulis, untuk memelihara ketenteraman dan tatatertib asrama. Pelajar wajib mematuhinya (Perenggan 36).",
+    "Ketua Felo dan felo boleh mengenakan **tindakan tatatertib terus (denda/kompaun)** mengikut Buku Peraturan Tatatertib Siswa dan peraturan asrama (GP Pengurusan Asrama 8.1).",
+    "Pensyarah / kakitangan akademik boleh mengingatkan, menasihati, memberi amaran dan mengambil tindakan tatatertib, serta boleh **tidak membenarkan atau menahan** pelajar yang tidak mematuhi peraturan pakaian atau penampilan diri daripada menghadiri kelas, kuliah, tutorial atau sesi makmal.",
+    "Kakitangan pentadbiran dan sokongan boleh tidak membenarkan atau menahan pelajar yang gagal mematuhi peraturan penampilan diri atau kelakuan daripada memasuki premis atau menggunakan kemudahan kolej, dan boleh **mengeluarkan notis kompaun**.",
+    "Unit Hal Ehwal Pelajar memastikan peraturan dipatuhi dan memainkan peranan aktif dan proaktif untuk menjaga disiplin pelajar.",
+    "Pengawal keselamatan boleh **mencegah, melarang, menahan dan menyoal** pelajar atau sesiapa yang tidak mematuhi peraturan, dan melaporkan kesalahan pelajar kepada pihak kolej.",
+    "Pelajar wajib mematuhi arahan yang sah daripada kakitangan kolej. **Keingkaran arahan ialah kesalahan tatatertib** (Perenggan 22)."
+   ]
+  },
+  {
+   "kategori": "Outing dan pulang bermalam",
+   "item": [
+    "Outing: setiap hari, **7.00 pagi hingga 7.00 malam**.",
+    "Pulang bermalam (keluar): hari terakhir, selepas sesi akademik tamat.",
+    "Pulang bermalam (kembali ke kolej): hari terakhir cuti mingguan (**Ahad**) atau hari terakhir cuti umum, **sebelum jam 11.00 malam**.",
+    "Wajib berada di kawasan asrama selepas jam **11.00 malam**. Pengecualian dengan kebenaran Ketua Felo (Perenggan 31 dan 36): Student Centre (sehingga 12.00 tengah malam) dan dewan serbaguna pada hari Jumaat dan Sabtu (waktu malam, sehingga 12.00 tengah malam).",
+    "Sebelum melepasi pos pengawal: patuhi etika pakaian outing/pulang bermalam, bawa **kad ID pelajar**, dan patuhi had masa.",
+    "**Wajib imbas kad ID pelajar** untuk setiap urusan keluar dan masuk kolej, dan tekan \"OUTING\" atau \"PULANG BERMALAM\".",
+    "Jika kad ID rosak atau sistem tidak berfungsi, **wajib tulis secara manual** di pos pengawal.",
+    "Untuk imbas kad ID, letak kenderaan dahulu di parkir depan Bangunan Pentadbiran. Boleh berhenti sekejap sebelum bonggol jika tidak mengganggu lalu lintas.",
+    "**Dilarang menggunakan waktu pulang bermalam sebagai waktu outing.**",
+    "Jika ada **program kolej**, pelajar **tidak dibenarkan** outing atau pulang bermalam."
+   ]
+  },
+  {
+   "kategori": "Pulang bermalam awal dan pulang lewat",
+   "item": [
+    "Kebiasaannya pulang bermalam selepas tamat kuliah hari Jumaat. Pulang awal dibenarkan jika pensyarah membatalkan kelas, pensyarah berkursus atau tiada kelas pada hari Jumaat.",
+    "Isi **borang pulang bermalam awal** (dapatkan daripada MPP atau Ketua Aras, atau muat turun di menu Lagi).",
+    "Dapatkan tandatangan pensyarah / Ketua Jabatan / mana-mana pensyarah jabatan yang sama yang boleh mengesahkan, dan tandatangan **mana-mana felo**.",
+    "Serahkan surat kepada pengawal semasa imbas kad ID.",
+    "Pulang lewat: mesti mempunyai sebab yang kukuh dan memohon kepada **felo bertugas** (boleh terus menelefon felo bertugas). Wajib mendapat maklum balas felo.",
+    "Tanpa alasan kukuh, **kesalahan akan direkodkan** dan pelajar boleh dikenakan amaran atau tahan outing.",
+    "Lewat masuk outing/pulang bermalam tanpa kebenaran: tahan outing 2 minggu dan direkodkan (rujuk Kesalahan bukan dendaan)."
+   ]
+  },
+  {
+   "kategori": "Pengangkutan dan penghantaran makanan",
+   "item": [
+    "**Perjalanan ke luar Bandar Penawar (Grab, kereta sewa atau kenderaan pelajar):** dilarang mengambil atau menghantar pelajar ke luar Bandar Penawar **selepas jam 7.00 petang**, termasuk Terminal Larkin, Kota Tinggi, Pasir Gudang dan Lapangan Terbang Senai. Tertakluk kepada waktu outing 7.00 pagi hingga 7.00 malam.",
+    "**Larangan berdua di dalam kenderaan:** pelajar dilarang menaiki kenderaan berdua (berlainan jantina) untuk outing atau pulang bermalam, kecuali dengan ahli keluarga. Dilarang melakukan aktiviti tidak bermoral di dalam kenderaan.",
+    "**Penghantar makanan (FoodPanda dan seumpamanya):** makanan diambil di pondok pengawal pada **jam 10.00 malam sahaja**. Jangan tinggalkan makanan di pondok pengawal. Tidak dibenarkan menghantar makanan ke asrama."
+   ]
+  },
+  {
+   "kategori": "Etika pakaian outing dan pulang bermalam: siswa lelaki",
+   "item": [
+    "Berkuat kuasa melalui surat Pengarah KPMBP bertarikh 13 November 2025 (Bahagian II, Perenggan 9(b)). Terpakai kepada pemandu dan semua penumpang kenderaan.",
+    "✓ **Dibenarkan:** pakaian casual; T-shirt, kemeja, jersi berkolar atau Baju Korporat; sweater, jaket (bukan material denim) atau blazer sebagai lapisan atas; seluar slack / khakis / chinos / jeans yang tidak terlalu ketat (tidak lusuh, koyak atau bertampal); berkasut dan berstokin.",
+    "✗ **Tidak dibenarkan:** pakaian sukan (seluar track dan jersi tidak berkolar); T-shirt tidak berkolar (roundneck dan seumpamanya); seluar pendek, ketat atau potongan skinny fit; kain pelikat dan selipar/crocs (kecuali ke solat Jumaat, 12.15 hingga 2.30 petang); seluar cargo."
+   ]
+  },
+  {
+   "kategori": "Etika pakaian outing dan pulang bermalam: siswa perempuan",
+   "item": [
+    "Mestilah **sopan dan menutup aurat**.",
+    "✓ **Dibenarkan:** pakaian casual Muslimah (longgar dan labuh melepasi paras punggung); Baju Korporat; sweater, cardigan, jaket (bukan material denim) atau blazer sebagai lapisan atas; seluar potongan straight cut yang longgar dan panjang hingga buku lali, atau seluar palazzo jeans berwarna gelap yang tidak ketat; kain (digalakkan); tudung bawal, shawl dan tudung sarung yang labuh dan menutupi dada; berkasut dan berstokin.",
+    "✗ **Tidak dibenarkan:** baju dan seluar yang ketat, singkat dan jarang; seluar jeans legging, potongan skinny fit; seluar berwarna putih; kain singkat; selipar, crocs atau kasut tidak bertutup; tudung tidak menutupi dada dan leher; jubah; pakaian sukan; baju dan seluar tidur; seluar palazzo jeans yang tidak berwarna gelap; seluar cargo."
+   ]
+  },
+  {
+   "kategori": "Rambut, penampilan dan pakaian kuliah",
+   "item": [
+    "**Lelaki:** bahagian tepi tidak melepasi telinga; bahagian depan tidak menutupi dahi dan kemas; bahagian belakang tidak melepasi kolar. Misai, jambang dan janggut mesti kemas dan pendek.",
+    "**Mewarnakan rambut dilarang** bagi semua pelajar lelaki dan perempuan (termasuk inai atau sebarang pewarna).",
+    "**Siswi (Islam dan bukan Islam):** mewarnakan rambut dan bertindik dilarang, kecuali tindik telinga. Siswi bukan Islam yang berambut melebihi paras bahu mesti mengikat atau mendandan rambut dengan kemas.",
+    "Kuliah / majlis rasmi (Isnin hingga Jumaat): smart casual setiap hari. Digalakkan Baju Korporat (Selasa), batik / baju kurung batik (Khamis), Baju Melayu lengkap bersampin dan bersongkok / baju kurung (Jumaat).",
+    "Tidak dibenarkan ke kuliah (lelaki): kemeja Hawaii, baju tidak berkolar, kurta, jeans selain gelap/biru gelap, jeans lusuh/koyak/bertampal/bercorak, seluar cargo dan baggy, kasut half dan crocs.",
+    "Tidak dibenarkan ke kuliah (perempuan): kemeja Hawaii, kemeja/blaus tidak melepasi punggung, tudung sarung dan shawl, jubah, jeans selain loose/straight fit gelap, seluar cargo, kasut half, wedges dan crocs.",
+    "Peperiksaan akhir: lelaki berkemeja lengan panjang/pendek, seluar slack/khakis gelap, kasut kulit/PVC bertutup, stokin gelap (kurta tidak dibenarkan); perempuan berbaju kurung (tidak ketat atau melekat), kasut kulit/PVC bertutup, berstokin.",
+    "Wajib memakai **kad matrik**.",
+    "Pelanggaran etika pakaian dan rambut boleh dikenakan amaran atau kompaun tidak melebihi RM50 (Perenggan 23(a))."
+   ]
+  },
+  {
+   "kategori": "Kenderaan pelajar (kereta)",
+   "item": [
+    "Kelayakan: pelajar **Semester 4, 5, 6 dan 7** sahaja. Pelajar yang pernah dijatuhi hukuman larangan membawa kenderaan tidak layak.",
+    "Kuota: 34 ruang parkir. Tempoh sah: satu sesi sahaja, perlu diperbaharui setiap sesi. Pelekat: RM5.00, dibayar di Bahagian Kewangan MARA (resit rasmi MARA) selepas diluluskan.",
+    "**Pelajar tidak dibenarkan membawa motosikal** ke kolej. Hanya kereta dibenarkan, tertakluk kepada syarat.",
+    "Permohonan kepada TPHEP atau Ketua Felo disertakan salinan geran atau lesen kenderaan, polisi insurans, lesen memandu yang sah dan kad pengenalan (Perenggan 42).",
+    "Kenderaan hanya keluar pada hari dan masa outing/pulang bermalam, kecuali dengan kebenaran bertulis Pengarah, TPHEP atau Ketua Felo.",
+    "Wajib mempamerkan pelekat yang sah. Kebenaran dan pelekat **tidak boleh dipindah milik**.",
+    "Parkir di **parkir pelajar bersebelahan Dewan Besar** sahaja. Kenderaan tidak dibenarkan berada, diletakkan atau dipandu di kawasan asrama dan kuarters staf tanpa kebenaran Ketua Felo.",
+    "Had laju **30 km/j**. Pandu di jalan raya sahaja (bukan laluan pejalan kaki, bahu jalan, rumput, koridor atau kaki lima). Bawa lesen memandu dan kad matrik.",
+    "Larangan perjalanan ke luar Bandar Penawar selepas 7.00 petang dan larangan berdua di dalam kenderaan **turut terpakai kepada pemilik kenderaan**.",
+    "Dilarang menyewakan kenderaan atau menjalankan e-hailing / membawa penumpang berbayar tanpa kebenaran bertulis Pengarah dan permit yang sah.",
+    "Denda: letak di tempat tidak dibenarkan RM50, tidak mempamerkan pelekat RM50, memandu melulu RM100 (Jadual II; Perenggan 53). Melanggar terma walaupun sekali boleh menyebabkan kebenaran **ditarik balik serta-merta**.",
+    "Kolej tidak bertanggungjawab atas kehilangan atau kerosakan kenderaan."
+   ]
+  },
+  {
+   "kategori": "Sukan, gym dan riadah",
+   "item": [
+    "Sukan (padang, gelanggang, termasuk latihan KASUKMA): **5.00 petang hingga 7.00 petang**. Selepas had masa, beredar dari tempat sukan. Latihan dalam pantauan jurulatih.",
+    "Berjoging: **5.00 petang hingga 7.00 petang**.",
+    "Gelanggang bola tampar dan bola jaring (berhampiran Blok Adni): pelajar lelaki **hanya berada di kawasan gelanggang**, dalam pantauan penasihat sukan, dan ke gelanggang melalui **laluan depan kuarters**.",
+    "Gym: minggu ganjil (1, 3, 5, ...): lelaki Isnin, Rabu, Jumaat, Ahad; perempuan Selasa, Khamis, Sabtu. Minggu genap (2, 4, 6, ...): perempuan Isnin, Rabu, Jumaat, Ahad; lelaki Selasa, Khamis, Sabtu.",
+    "Kolam / takungan air: **dilarang memancing dan sebarang aktiviti di kolam.** Pencerobohan ialah kesalahan tatatertib."
+   ]
+  },
+  {
+   "kategori": "Student Centre, dewan dan kawasan larangan",
+   "item": [
+    "Aras 1 kafeteria kini digunakan sebagai **Student Centre**. Pelajar **dibenarkan berada di Student Centre sehingga jam 12.00 tengah malam**. Kawasan dipantau CCTV.",
+    "Padang: **5.00 petang hingga 7.00 petang** sahaja.",
+    "Dewan serbaguna (hari biasa): **5.00 petang hingga 7.00 malam**.",
+    "Dewan serbaguna (Jumaat dan Sabtu, waktu malam): **8.45 malam hingga 12.00 tengah malam**.",
+    "**Program kolej didahulukan.** Dewan tidak boleh digunakan oleh pelajar apabila ada program kolej pada waktu tersebut.",
+    "**Bilik kuliah selepas waktu kuliah** ialah kawasan larangan. Jika hendak menggunakannya, pelajar perlu memohon kebenaran terlebih dahulu.",
+    "Kawasan **kerja mengecat dan baik pulih** ialah kawasan larangan. Dilarang naik atau menghampiri kawasan besi. Berpakaian sopan apabila kontraktor berada di asrama."
+   ]
+  },
+  {
+   "kategori": "Kafeteria dan koperasi",
+   "item": [
+    "Berpakaian sopan dan menutup aurat. **Dilarang** memakai baju tidur, singlet, kain pelikat atau seluar pendek.",
+    "Jam **7.00 hingga 8.00 malam** ialah waktu bertenang.",
+    "Ambil sudu dan garpu dari gerai tempat makanan dibeli sahaja. Bayar setiap makanan yang dibeli (tunai/tanpa tunai mengikut pengusaha).",
+    "Buang sisa makanan ke dalam tong sampah. Letak pinggan dan cawan di dalam tong putih yang disediakan.",
+    "Koperasi dibuka sehingga **11.00 malam**. Etika pakaian sama seperti ke kafe.",
+    "Alamat bungkusan: (Nama Pelajar) (No. ID), COPARCEL, Koperasi Kolej Profesional MARA Bandar Penawar, Jalan Ungku Abdul Aziz, 81930 Kota Tinggi, Johor, No. telefon pelajar. Bayaran pengurusan RM1."
+   ]
+  },
+  {
+   "kategori": "Kesihatan dan klinik",
+   "item": [
+    "Waktu pejabat: Isnin hingga Jumaat, 8.00 pagi hingga 5.00 petang (rehat hari Jumaat 12.15 hingga 2.45 petang).",
+    "Trip Klinik 1: **8.30 pagi**. Trip Klinik 2: **2.30 petang** (hari Jumaat: **2.45 petang**).",
+    "Isi **borang e-Klinik dalam talian**, kemudian tunggu di **kafe 30 minit sebelum** waktu trip. Pautan borang ada di menu Lagi, Urusan klinik.",
+    "**Selepas 5.00 petang:** hubungi felo bertugas; jika tidak pasti, hubungi felo aras. Pemeriksaan pelajar sakit dibuat oleh felo yang sama jantina.",
+    "Klinik swasta: kos ditanggung pelajar sendiri. Pelajar boleh outing pada waktu kuliah untuk ke klinik. **Serahkan sijil sakit kepada pensyarah/TPHEP.**",
+    "Kecederaan serius: Hospital Kota Tinggi (42 km), Hospital Pasir Gudang (35 km), KPJ Pasir Gudang (40 km)."
+   ]
+  },
+  {
+   "kategori": "Kerja sambilan dan berniaga",
+   "item": [
+    "Kerja sambilan dibenarkan **pada hujung minggu sahaja**, dengan kebenaran bertulis Pengarah atau TPHEP terlebih dahulu. Akademik adalah keutamaan.",
+    "**Dilarang menjaja atau berniaga di kolej** tanpa kebenaran bertulis Pengarah atau TPHEP (Perenggan 12(b))."
+   ]
+  },
+  {
+   "kategori": "Peraturan am asrama",
+   "item": [
+    "Kawasan berlainan jantina: kawasan asrama lelaki ialah kawasan larangan kepada pelajar perempuan, dan kawasan asrama perempuan ialah kawasan larangan kepada pelajar lelaki, **kecuali dengan kebenaran Ketua Felo** (Perenggan 29).",
+    "Foyer: tutup aurat.",
+    "Koridor: mesin Coway di Aras G dan 2 setiap blok untuk kegunaan semua. Dilarang membuang sampah di koridor. Susun selipar.",
+    "Bilik: guna kemudahan dengan cermat dan jaga kebersihan. **Dilarang memasak di dalam bilik.** **Jangan ubah kedudukan katil dan meja, atau alih perabot tanpa kebenaran.**",
+    "**Dilarang memasuki atau berada di dalam bilik pelajar lain**, kecuali lawatan sosial biasa antara pelajar yang sama jantina (Perenggan 28). **Dilarang membawa orang luar menginap.**",
+    "Jaga barang peribadi. Tutup lampu dan kipas sebelum keluar. Kipas siling (2 unit) dan lampu balkoni yang rosak akibat penggunaan tidak cermat **tidak akan diganti**.",
+    "Ketenteraman: dilarang membuat bising atau mengganggu penghuni lain pada bila-bila masa, **terutamanya 12.00 tengah malam hingga 6.00 pagi** (Perenggan 20 dan 35(i)).",
+    "Menyidai pakaian: di **balkoni bilik atau tempat ampaian yang disediakan** sahaja. Dilarang menyidai di koridor atau tempat awam (Perenggan 35(j)).",
+    "Pelajar tidak menetap di asrama: dilarang berada di premis asrama **selepas 11.00 malam** tanpa kebenaran Ketua Felo (Perenggan 32).",
+    "Balkoni: pastikan bersih, bukan tempat buang sampah. Berpakaian sopan semasa menyidai kain.",
+    "Pertukaran bilik: **dilarang tanpa kebenaran bertulis Ketua Felo.** Denda RM50.",
+    "Dobi: terletak di antara Blok A dan B (belakang rumah felo). Berpakaian sopan, guna dengan cermat dan hormati pengguna lain. Kawasan dobi asrama perempuan ialah **kawasan tutup aurat** dan kawasan rondaan pengawal.",
+    "Stor aras: untuk kegunaan akhir semester (bilik sebelah tandas hujung). **Dilarang menceroboh.**",
+    "Sampah: pelajar uruskan pembuangan sampah sendiri. Cadangan: buang sampah jam 7.00 malam (pembersih mengutip jam 7.30 pagi) untuk mengurangkan monyet. Jangan buang sampah dalam sinki dan tandas.",
+    "Keselamatan: latihan pengungsian 2 kali setahun bersama Bomba. Tempat berkumpul di belakang surau. ERT membuat kiraan kepala. Berhati-hati dengan monyet dan binatang liar seperti ular. Dilarang menyalahgunakan alat pencegah kebakaran.",
+    "Pelajar meninggalkan bilik dalam keadaan bersih semasa clearance."
+   ]
+  },
   {
    "kategori": "Tanggungjawab siswa di asrama",
    "label": true,
@@ -860,6 +1048,100 @@
     "(j) tiada seseorang siswa boleh menggantung atau menyidai pakaian di koridor atau di tempat awam atau mana-mana dalam kawasan asrama kecuali di tempat yang ditentukan oleh pihak Kolej;",
     "(k) tiada seseorang siswa boleh memakai pakaian yang tidak sopan, menjolok mata, ketat, nipis dan/atau tidak menutup aurat ketika berada di kawasan asrama dan kampus;",
     "(l) tiada seseorang siswa boleh memiliki atau di bawah jagaannya atau kawalannya apa-apa jenis binatang di dalam biliknya atau kawasan asrama."
+   ]
+  },
+  {
+   "kategori": "Barang elektrik yang dibenarkan",
+   "item": [
+    "Semua peralatan elektrik **wajib didaftarkan** dengan Unit Asrama, **wajib ada pengesahan SIRIM**, dan ditampal pelekat pendaftaran rasmi (Perenggan 4(n), 35(h) dan 36).",
+    "Komputer riba / laptop: percuma.",
+    "Tablet / iPad: percuma.",
+    "Pengecas alatan elektronik dan bateri: percuma.",
+    "Radio (tidak melebihi 80W): RM5.00.",
+    "Mesin pencetak (printer): 1 bilik 1 unit, RM10.00.",
+    "Cerek elektrik / pemanas air: 1 bilik 1 unit, RM10.00.",
+    "Pengering rambut (hair dryer): 1 bilik 1 unit, RM10.00.",
+    "Alat penghalau nyamuk elektrik: 1 bilik 1 unit, RM5.00.",
+    "Yuran dikenakan sekali sahaja semasa pendaftaran pertama. Simpan **resit rasmi MARA** sebagai bukti bayaran.",
+    "Tampal pelekat di tempat yang mudah dilihat. **Pelekat tidak boleh dipindah milik.** Cerek dan pengering rambut tanpa pengesahan SIRIM **akan dirampas**.",
+    "Prosedur: (1) daftar masuk asrama; (2) pendaftaran barang elektrik bermula pada **minggu pertama dan kedua** selepas daftar masuk; (3) bawa barang ke Unit Asrama; (4) buat bayaran mengikut yuran yang ditetapkan; (5) Unit Asrama memberi pelekat untuk ditampal; (6) barang berjaya didaftarkan.",
+    "Rak kasut yang bersesuaian digalakkan. Kekemasan bilik ialah tanggungjawab pelajar."
+   ]
+  },
+  {
+   "kategori": "Barang yang dilarang",
+   "item": [
+    "Pelajar dilarang keras membawa, menyimpan, memiliki atau menggunakan barang berikut di asrama dan kawasan kolej. Barang larangan akan **dirampas dan tidak dikembalikan**.",
+    "Seterika (seterika dan papan gosok disediakan sebagai kemudahan asrama).",
+    "Kipas meja / kipas USB (kipas siling disediakan).",
+    "Air purifier.",
+    "Lampu meja.",
+    "Extension (sambungan plug).",
+    "Alat memasak, contohnya dapur gas mudah alih dan air fryer.",
+    "Peralatan elektrik tidak berdaftar (tanpa kebenaran atau pelekat rasmi).",
+    "Rokok dan vape: apa jua jenis rokok, bahan tembakau dan vape.",
+    "Dadah dan racun, termasuk alat atau radas untuk menghisap, memakan atau menyuntik dadah.",
+    "Minuman keras: apa-apa minuman yang mengandungi alkohol.",
+    "Senjata dan bahan letupan: senjata berbahaya, senjata api, bahan letupan, mercun dan bunga api.",
+    "Bahan lucah: buku, majalah, video, gambar, fail audio atau bahan lucah dalam peranti elektronik.",
+    "Binatang peliharaan: apa-apa jenis haiwan di dalam bilik atau kawasan asrama.",
+    "Kenderaan di dalam bangunan: basikal atau motosikal di dalam blok atau bilik asrama.",
+    "Bahan berbau mengganggu: colok, kemenyan atau apa-apa bahan yang mengganggu penghuni lain.",
+    "Bahan edaran haram: risalah haram."
+   ]
+  },
+  {
+   "kategori": "Aktiviti dan perbuatan yang dilarang",
+   "item": [
+    "Merokok / vape: zon larangan di seluruh asrama. Kompaun RM50.00 dan rampasan.",
+    "Dadah: sekali didapati positif, pelajar **dilaporkan kepada polis/AADK dan boleh digantung pengajian** (Perenggan 19 dan 24). Termasuk mushroom / \"piu piu\".",
+    "Buli: kes jenayah dan diserahkan kepada polis. Jangan sembunyikan kes buli; identiti pelapor dirahsiakan.",
+    "Gangguan seksual dan khalwat: kesalahan tatatertib.",
+    "Dating: dilarang di kawasan kolej dan asrama.",
+    "Aktiviti tidak bermoral / menyalahi undang-undang: tindakan tatatertib.",
+    "Memburukkan nama kolej dan pensyarah di media sosial: kesalahan tatatertib.",
+    "Judi dalam talian: kesalahan tatatertib.",
+    "Pemalsuan dokumen, termasuk penyalahgunaan AI untuk memalsukan MC atau dokumen rasmi kerajaan: kesalahan tatatertib.",
+    "Menceroboh bilik kosong, stor aras, kolam: kesalahan tatatertib.",
+    "**Nasihat keselamatan:** berwaspada terhadap penipuan (scam): tawaran kerja dalam talian, pembelian di Telegram, pelajar menipu pelajar dan pinjaman wang."
+   ]
+  },
+  {
+   "kategori": "Denda asrama (kesalahan dendaan)",
+   "item": [
+    "Kehilangan kunci bilik asrama: **RM5.00**",
+    "Meninggalkan bilik dalam keadaan kotor: **RM50.00**",
+    "Merosakkan aset kolej: **mengikut harga pasaran**",
+    "Memiliki peralatan elektrik tanpa kebenaran atau tanpa pelekat rasmi: **dirampas dan RM30.00 setiap alat**",
+    "Hisap rokok / vape: **kompaun RM50.00 dan rampasan**",
+    "Bertukar bilik atau asrama tanpa kebenaran Ketua Felo: **RM50.00**",
+    "Membuang sampah bukan di tempat yang disediakan: **RM50.00**",
+    "Memasak di dalam bilik: **RM50.00**",
+    "Memasang lampu atau kipas ketika tiada di bilik: **RM30.00**",
+    "Mengalih atau mengambil perabot asrama tanpa kebenaran: **RM30.00**",
+    "Meletak basikal atau motosikal di dalam blok atau bilik: **RM50.00**",
+    "Memelihara binatang: **RM50.00**",
+    "Membakar colok, kemenyan atau bauan yang mengganggu penghuni lain: **RM30.00**",
+    "Membuat bising dan mengganggu penghuni lain, 12.00 tengah malam hingga 6.00 pagi: **RM50.00**",
+    "Menyidai pakaian selain di balkoni bilik atau tempat ampaian yang disediakan: **RM10.00 sehelai**",
+    "Membenarkan atau membawa orang luar bermalam di bilik: **RM50.00 seorang, termasuk penghuni**",
+    "Menyalahgunakan ruang atau bilik tanpa kebenaran: **RM30.00**",
+    "Memiliki atau mengedar risalah haram: **RM50.00**",
+    "Menjaja atau berniaga tanpa kebenaran: **RM50.00**",
+    "Menyalahgunakan alat pencegah kebakaran: **RM100.00**",
+    "Bermain mercun atau bunga api di kawasan kolej: **RM100.00**"
+   ]
+  },
+  {
+   "kategori": "Kesalahan bukan dendaan dan kompaun lain",
+   "item": [
+    "Membawa barang terlarang: **rampasan (tidak dikembalikan)**.",
+    "Lewat masuk outing/pulang bermalam tanpa kebenaran: **tahan outing 2 minggu** atas arahan Ketua Felo (Perenggan 36) dan direkodkan.",
+    "Ceroboh bilik kosong, stor aras atau kolam: tatatertib (kolam: boleh digantung pengajian).",
+    "Melakukan aktiviti tidak bermoral atau menyalahi undang-undang Malaysia: tatatertib.",
+    "Etika pakaian dan rambut: amaran atau kompaun tidak melebihi RM50 (Perenggan 23(a)).",
+    "Kenderaan: letak di tempat tidak dibenarkan RM50, tidak mempamerkan pelekat RM50, memandu melulu RM100 (Jadual II; Perenggan 53).",
+    "Pelajar juga tertakluk kepada Buku Peraturan Tatatertib Siswa KPM & KM 2023."
    ]
   }
  ],
@@ -930,11 +1212,19 @@
   },
   {
    "s": "Boleh saya tukar bilik?",
-   "j": "Permohonan tukar bilik dibuat melalui ketua aras dan diluluskan oleh Ketua Felo."
+   "j": "Pertukaran bilik dilarang tanpa kebenaran bertulis Ketua Felo. Bertukar bilik tanpa kebenaran boleh didenda RM50."
   },
   {
    "s": "Bila jadual felo bertugas dikemas kini?",
    "j": "Jadual dikemas kini setiap bulan, biasanya pada minggu terakhir bulan sebelumnya."
+  },
+  {
+   "s": "Barang elektrik apa yang boleh dibawa ke asrama?",
+   "j": "Laptop, tablet, pengecas dan radio (tidak melebihi 80W), serta 1 unit bagi setiap bilik untuk printer, cerek, pengering rambut dan alat penghalau nyamuk. Semua wajib ada pengesahan SIRIM dan didaftarkan dengan Unit Asrama pada minggu 1 dan 2 selepas daftar masuk. Rujuk menu Peraturan."
+  },
+  {
+   "s": "Bolehkah saya pulang lewat?",
+   "j": "Mesti ada sebab yang kukuh dan memohon kepada felo bertugas (boleh terus menelefon). Lewat tanpa kebenaran: tahan outing 2 minggu dan direkodkan."
   }
  ],
  "unit": [
@@ -969,6 +1259,11 @@
   "arahan": [
    "Isi borang e-Klinik Pelajar KPMBP sebelum ke klinik atau hospital, termasuk untuk menghadiri temujanji (berkuat kuasa 27 April 2026).",
    "Selepas mengisi borang, tunggu di kafe 30 minit sebelum waktu trip."
+  ],
+  "lain": [
+   "Selepas 5.00 petang: hubungi felo bertugas; jika tidak pasti, hubungi felo aras. Pemeriksaan pelajar sakit dibuat oleh felo yang sama jantina.",
+   "Klinik swasta: kos ditanggung pelajar sendiri. Pelajar boleh outing pada waktu kuliah untuk ke klinik. Serahkan sijil sakit kepada pensyarah/TPHEP.",
+   "Kecederaan serius: Hospital Kota Tinggi (42 km), Hospital Pasir Gudang (35 km), KPJ Pasir Gudang (40 km)."
   ]
  },
  "pimpinan": [
@@ -990,5 +1285,58 @@
   "2026-11": "Sesi 2 2026/2027",
   "2026-12": "Sesi 3 2026/2027"
  },
- "sumberPeraturan": "Peraturan Tatatertib Siswa Kolej Profesional MARA & Kolej MARA (©2023 Bahagian Pendidikan Tinggi MARA), muka surat 16"
+ "sumberPeraturan": "Peraturan Asrama dan Kawasan Kolej KPMBP, Unit Felo dan Unit Asrama (kemas kini 30 November 2026), dan Buku Peraturan Tatatertib Siswa Kolej Profesional MARA & Kolej MARA 2023. Jika berlaku percanggahan, Buku Peraturan Tatatertib Siswa diguna pakai.",
+ "hadMasa": [
+  [
+   "Outing",
+   "7.00 pagi - 7.00 malam"
+  ],
+  [
+   "Perjalanan ke luar Bandar Penawar",
+   "Sebelum 7.00 petang"
+  ],
+  [
+   "Sukan, berjoging, padang",
+   "5.00 - 7.00 petang"
+  ],
+  [
+   "Dewan serbaguna (hari biasa)",
+   "5.00 petang - 7.00 malam"
+  ],
+  [
+   "Dewan serbaguna (Jumaat & Sabtu malam)",
+   "8.45 malam - 12.00 tengah malam"
+  ],
+  [
+   "Student Centre (Aras 1 kafeteria)",
+   "Sehingga 12.00 tengah malam"
+  ],
+  [
+   "Waktu bertenang di kafe",
+   "7.00 - 8.00 malam"
+  ],
+  [
+   "Ambil makanan penghantar di pondok pengawal",
+   "10.00 malam sahaja"
+  ],
+  [
+   "Koperasi ditutup",
+   "11.00 malam"
+  ],
+  [
+   "Wajib berada di kawasan asrama",
+   "Selepas 11.00 malam"
+  ],
+  [
+   "Kembali dari pulang bermalam",
+   "Ahad / hari terakhir cuti umum, sebelum 11.00 malam"
+  ],
+  [
+   "Pendaftaran barang elektrik",
+   "Minggu 1 dan 2 selepas daftar masuk"
+  ]
+ ],
+ "infografik": "foto/infografik-barang.jpg",
+ "unitNota": "Pejabat Unit Asrama terletak di tingkat atas kafe. Urusan pelajar 8.00 pagi hingga 5.00 petang.",
+ "arasNota": "Ketua Aras menghuni bilik 06/07 setiap aras. Setiap aras ada 2 anggota Emergency Response Team (ERT). Pelajar wajib menyertai kumpulan WhatsApp aras masing-masing."
 }
