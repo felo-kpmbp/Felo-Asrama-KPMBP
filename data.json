@@ -1,0 +1,1017 @@
+{
+ "info": {
+  "kolej": "Kolej Profesional MARA Bandar Penawar",
+  "singkatan": "KPMBP",
+  "asrama": "Asrama Pelajar KPMBP",
+  "kemaskini": "2026-11-30",
+  "contoh": true,
+  "pin": "1234",
+  "sesi": "Sesi 3 2026/2027",
+  "syifKerja": "5.00 petang - 7.59 pagi",
+  "syifMinggu": "24 jam"
+ },
+ "pengumuman": [
+  {
+   "id": "p5",
+   "tajuk": "Borang e-Klinik Pelajar KPMBP",
+   "isi": "Pelajar yang ingin mendapatkan rawatan di klinik atau hospital, termasuk menghadiri temujanji, wajib mengisi borang e-Klinik melalui menu Urusan klinik dalam aplikasi ini. Berkuat kuasa mulai 27 April 2026. Waktu pejabat: 8.00 pagi - 5.00 petang. Waktu trip klinik kekal sama.",
+   "tahap": "info",
+   "tarikh": "2026-11-30",
+   "tamat": "2026-12-31",
+   "pin": true
+  },
+  {
+   "id": "p6",
+   "tajuk": "Jadual felo bertugas Disember 2026",
+   "isi": "Jadual felo bertugas Sesi 3 2026/2027 bagi bulan Disember sudah boleh dilihat di menu Jadual. Waktu bertugas: Isnin - Jumaat 5.00 petang - 7.59 pagi, Sabtu - Ahad 24 jam.",
+   "tahap": "info",
+   "tarikh": "2026-11-30",
+   "tamat": "2026-12-07",
+   "pin": false
+  }
+ ],
+ "felo": [
+  {
+   "id": "F04",
+   "gelaran": "En.",
+   "nama": "Muhammad Ibrahim bin Ag Damit",
+   "panggilan": "Ibrahim",
+   "jawatan": "Felo",
+   "blok": "Arjuna",
+   "aras": "G",
+   "bilik": "",
+   "telefon": "011-10682203",
+   "jantina": "L",
+   "foto": "foto/F04.jpg"
+  },
+  {
+   "id": "F02",
+   "gelaran": "En.",
+   "nama": "Syed Mohd Fadly Shah",
+   "panggilan": "Syed",
+   "jawatan": "Felo",
+   "blok": "Arjuna",
+   "aras": "1",
+   "bilik": "",
+   "telefon": "019-7274921",
+   "jantina": "L",
+   "foto": "foto/F02.jpg"
+  },
+  {
+   "id": "F01",
+   "gelaran": "Ust.",
+   "nama": "Afif bin Mamat",
+   "panggilan": "Afif",
+   "jawatan": "Felo",
+   "blok": "Arjuna",
+   "aras": "2",
+   "bilik": "",
+   "telefon": "013-3578180",
+   "jantina": "L",
+   "foto": "foto/F01.jpg"
+  },
+  {
+   "id": "F06",
+   "gelaran": "En.",
+   "nama": "Muhammad Solahuddin",
+   "panggilan": "Solahuddin",
+   "jawatan": "Felo",
+   "blok": "Arjuna",
+   "aras": "3",
+   "bilik": "",
+   "telefon": "019-2916860",
+   "jantina": "L",
+   "foto": "foto/F06.jpg"
+  },
+  {
+   "id": "F03",
+   "gelaran": "En.",
+   "nama": "Adam-Muhammad Ihsan bin Mohd Shani",
+   "panggilan": "Adam",
+   "jawatan": "Ketua Felo",
+   "blok": "Budiman",
+   "aras": "G & 3",
+   "bilik": "",
+   "telefon": "019-2788790",
+   "jantina": "L",
+   "foto": "foto/F03.jpg"
+  },
+  {
+   "id": "F05",
+   "gelaran": "En.",
+   "nama": "Mohamad Helmi bin Hamid",
+   "panggilan": "Helmi",
+   "jawatan": "Felo",
+   "blok": "Budiman",
+   "aras": "1 & 2",
+   "bilik": "",
+   "telefon": "018-3852051",
+   "jantina": "L",
+   "foto": "foto/F05.jpg"
+  },
+  {
+   "id": "F07",
+   "gelaran": "Pn.",
+   "nama": "Nur Farah Shahida",
+   "panggilan": "Farah",
+   "jawatan": "Felo",
+   "blok": "Adni",
+   "aras": "G",
+   "bilik": "",
+   "telefon": "011-35155735",
+   "jantina": "P",
+   "foto": "foto/F07.jpg"
+  },
+  {
+   "id": "F09",
+   "gelaran": "Cik",
+   "nama": "Nur Afifah binti Mohd Rosli",
+   "panggilan": "Afifah",
+   "jawatan": "Timbalan Ketua Felo",
+   "blok": "Adni",
+   "aras": "1 & 2",
+   "bilik": "",
+   "telefon": "013-8261994",
+   "jantina": "P",
+   "foto": "foto/F09.jpg"
+  },
+  {
+   "id": "F11",
+   "gelaran": "Pn.",
+   "nama": "Nurus Syifa binti Shahriman",
+   "panggilan": "Nurus Syifa",
+   "jawatan": "Felo",
+   "blok": "Adni",
+   "aras": "3",
+   "bilik": "",
+   "telefon": "010-5207130",
+   "jantina": "P",
+   "foto": "foto/F11.jpg"
+  },
+  {
+   "id": "F08",
+   "gelaran": "Pn.",
+   "nama": "Roslina binti Abdul Rahim",
+   "panggilan": "Roslina",
+   "jawatan": "Felo",
+   "blok": "Bahirah",
+   "aras": "G",
+   "bilik": "",
+   "telefon": "017-3473519",
+   "jantina": "P",
+   "foto": "foto/F08.jpg"
+  },
+  {
+   "id": "F13",
+   "gelaran": "Cik",
+   "nama": "Nur Nazhan binti Ahmad Kamil",
+   "panggilan": "Nazhan",
+   "jawatan": "Felo",
+   "blok": "Bahirah",
+   "aras": "1",
+   "bilik": "",
+   "telefon": "011-39144807",
+   "jantina": "P",
+   "foto": "foto/F13.jpg"
+  },
+  {
+   "id": "F10",
+   "gelaran": "Cik",
+   "nama": "Rabiatul Adawiyah binti Mohd Saadom",
+   "panggilan": "Rabiatul",
+   "jawatan": "Felo",
+   "blok": "Bahirah",
+   "aras": "2",
+   "bilik": "",
+   "telefon": "019-6192421",
+   "jantina": "P",
+   "foto": "foto/F10.jpg"
+  },
+  {
+   "id": "F12",
+   "gelaran": "Cik",
+   "nama": "Nur Firzanah binti Ajahar",
+   "panggilan": "Firzanah",
+   "jawatan": "Felo",
+   "blok": "Bahirah",
+   "aras": "3",
+   "bilik": "",
+   "telefon": "017-5898322",
+   "jantina": "P",
+   "foto": "foto/F12.jpg"
+  }
+ ],
+ "blok": [
+  {
+   "id": "Arjuna",
+   "nama": "Blok Arjuna",
+   "jantina": "Lelaki",
+   "aras": [
+    {
+     "no": "G",
+     "bilik": "",
+     "felo": [
+      "F04"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "1",
+     "bilik": "",
+     "felo": [
+      "F02"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "2",
+     "bilik": "",
+     "felo": [
+      "F01"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "3",
+     "bilik": "",
+     "felo": [
+      "F06"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "Budiman",
+   "nama": "Blok Budiman",
+   "jantina": "Lelaki",
+   "aras": [
+    {
+     "no": "G",
+     "bilik": "",
+     "felo": [
+      "F03"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "1",
+     "bilik": "",
+     "felo": [
+      "F05"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "2",
+     "bilik": "",
+     "felo": [
+      "F05"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "3",
+     "bilik": "",
+     "felo": [
+      "F03"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "Adni",
+   "nama": "Blok Adni",
+   "jantina": "Perempuan",
+   "aras": [
+    {
+     "no": "G",
+     "bilik": "",
+     "felo": [
+      "F07"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "1",
+     "bilik": "",
+     "felo": [
+      "F09"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "2",
+     "bilik": "",
+     "felo": [
+      "F09"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "3",
+     "bilik": "",
+     "felo": [
+      "F11"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "Bahirah",
+   "nama": "Blok Bahirah",
+   "jantina": "Perempuan",
+   "aras": [
+    {
+     "no": "G",
+     "bilik": "",
+     "felo": [
+      "F08"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "1",
+     "bilik": "",
+     "felo": [
+      "F13"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "2",
+     "bilik": "",
+     "felo": [
+      "F10"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    },
+    {
+     "no": "3",
+     "bilik": "",
+     "felo": [
+      "F12"
+     ],
+     "ketua": {
+      "nama": "",
+      "kelas": "",
+      "bilik": "",
+      "telefon": ""
+     }
+    }
+   ]
+  }
+ ],
+ "jadual": {
+  "2026-11": [
+   {
+    "felo": [
+     "F02",
+     "F10"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F12",
+     "F05"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F03",
+     "F12"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F09",
+     "F04"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F04",
+     "F12"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F13",
+     "F06"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F01",
+     "F07"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F10",
+     "F05"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F05",
+     "F09"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F08",
+     "F03"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F02",
+     "F11"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F11",
+     "F04"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F06",
+     "F07"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F10",
+     "F01"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F06",
+     "F13"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F11",
+     "F03"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F01",
+     "F08"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F07",
+     "F02"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   },
+   {
+    "felo": [],
+    "catatan": ""
+   }
+  ],
+  "2026-12": [
+   {
+    "felo": [
+     "F03",
+     "F11"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F12",
+     "F01"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F06",
+     "F09"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F09",
+     "F03"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F05",
+     "F12"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F08",
+     "F06"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F02",
+     "F12"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F09",
+     "F01"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F05",
+     "F09"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F12",
+     "F02"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F04",
+     "F08"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F11",
+     "F02"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F01",
+     "F11"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F13",
+     "F02"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F05",
+     "F07"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F10",
+     "F06"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F02",
+     "F13"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F08",
+     "F05"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F04",
+     "F10"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F07",
+     "F03"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F06",
+     "F08"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F12",
+     "F04"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F01",
+     "F13"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F13",
+     "F03"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F04",
+     "F11"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F10",
+     "F05"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F03",
+     "F13"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F09",
+     "F01"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F06",
+     "F10"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F11",
+     "F04"
+    ],
+    "catatan": ""
+   },
+   {
+    "felo": [
+     "F03",
+     "F08"
+    ],
+    "catatan": ""
+   }
+  ]
+ },
+ "pautan": {
+  "aduan": "https://form.jotform.com/241150249020441",
+  "keluar": "",
+  "maklumbalas": "",
+  "klinik": "https://form.jotform.com/eklinikkpmbp/eklinik-pelajar-kpmbp",
+  "pulangAwal": "borang/Borang-Pulang-Bermalam-Awal.pdf"
+ },
+ "peraturan": [
+  {
+   "kategori": "Waktu dan kehadiran",
+   "item": [
+    "Pelajar mesti berada di asrama sebelum 10.30 malam pada hari kuliah.",
+    "Semakan kehadiran dibuat oleh ketua aras setiap malam pada 10.30 malam.",
+    "Lampu bilik dipadamkan pada 12.00 tengah malam."
+   ]
+  },
+  {
+   "kategori": "Keluar asrama",
+   "item": [
+    "Keluar asrama pada waktu malam atau bermalam di luar memerlukan kebenaran felo bertugas.",
+    "Isi borang keluar asrama sekurang-kurangnya sehari lebih awal.",
+    "Waris perlu dimaklumkan untuk keluar bermalam."
+   ]
+  },
+  {
+   "kategori": "Larangan",
+   "item": [
+    "Merokok dan vape di kawasan asrama.",
+    "Memasak dan menggunakan peralatan elektrik berkuasa tinggi di dalam bilik.",
+    "Membawa masuk pelawat, terutamanya berlainan jantina, ke kawasan bilik.",
+    "Menyimpan senjata, dadah atau bahan larangan."
+   ]
+  },
+  {
+   "kategori": "Kebersihan dan harta benda",
+   "item": [
+    "Bilik dan koridor mesti sentiasa bersih dan kemas.",
+    "Sampah dibuang ke tong yang disediakan sebelum 8.00 pagi.",
+    "Kerosakan harta benda asrama mesti dilaporkan segera melalui borang aduan.",
+    "Kerosakan yang disengajakan akan dikenakan ganti rugi."
+   ]
+  },
+  {
+   "kategori": "Keselamatan",
+   "item": [
+    "Jangan menghalang laluan kecemasan dan pintu kebakaran.",
+    "Kunci bilik apabila keluar dan jaga barang berharga.",
+    "Laporkan sebarang kejadian kepada felo bertugas atau pengawal keselamatan."
+   ]
+  }
+ ],
+ "harian": [
+  {
+   "masa": "6.00 pg",
+   "aktiviti": "Bangun dan solat Subuh"
+  },
+  {
+   "masa": "7.00 pg",
+   "aktiviti": "Sarapan di dewan makan"
+  },
+  {
+   "masa": "8.00 pg",
+   "aktiviti": "Kuliah bermula"
+  },
+  {
+   "masa": "6.30 ptg",
+   "aktiviti": "Makan malam"
+  },
+  {
+   "masa": "8.30 mlm",
+   "aktiviti": "Waktu ulang kaji"
+  },
+  {
+   "masa": "10.30 mlm",
+   "aktiviti": "Semakan kehadiran oleh ketua aras"
+  },
+  {
+   "masa": "12.00 mlm",
+   "aktiviti": "Lampu padam"
+  }
+ ],
+ "kecemasan": [
+  {
+   "nama": "Talian kecemasan (polis, ambulans)",
+   "telefon": "999"
+  },
+  {
+   "nama": "Bomba",
+   "telefon": "994"
+  },
+  {
+   "nama": "Pejabat KPMBP",
+   "telefon": "07-884 2222"
+  },
+  {
+   "nama": "Unit Asrama: Pn. Halimah",
+   "telefon": "016-9217603"
+  },
+  {
+   "nama": "Unit Asrama: En. Sufi",
+   "telefon": "017-7102351"
+  }
+ ],
+ "faq": [
+  {
+   "s": "Siapa yang perlu saya hubungi pada waktu malam?",
+   "j": "Hubungi felo bertugas malam itu seperti yang tertera di halaman Utama. Untuk kecemasan yang mengancam nyawa, terus hubungi 999."
+  },
+  {
+   "s": "Bagaimana hendak ke klinik?",
+   "j": "Isi borang e-Klinik Pelajar KPMBP melalui menu Urusan klinik, kemudian tunggu di kafe 30 minit sebelum waktu trip (8.30 pagi atau 2.30 petang; Jumaat 2.45 petang). Borang ini juga perlu diisi untuk temujanji di klinik atau hospital."
+  },
+  {
+   "s": "Bagaimana melaporkan kerosakan bilik?",
+   "j": "Gunakan butang Aduan kerosakan. Nyatakan blok, aras, nombor bilik dan jenis kerosakan, serta lampirkan gambar jika boleh."
+  },
+  {
+   "s": "Boleh saya tukar bilik?",
+   "j": "Permohonan tukar bilik dibuat melalui ketua aras dan diluluskan oleh Ketua Felo."
+  },
+  {
+   "s": "Bila jadual felo bertugas dikemas kini?",
+   "j": "Jadual dikemas kini setiap bulan, biasanya pada minggu terakhir bulan sebelumnya."
+  }
+ ],
+ "unit": [
+  {
+   "nama": "Pn. Halimah",
+   "telefon": "016-9217603",
+   "foto": "foto/U01.jpg"
+  },
+  {
+   "nama": "En. Sufi",
+   "telefon": "017-7102351",
+   "foto": "foto/U02.jpg"
+  }
+ ],
+ "klinik": {
+  "waktu": "Isnin hingga Jumaat, 8.00 pagi - 5.00 petang",
+  "rehat": "Rehat hari Jumaat 12.15 - 2.45 petang",
+  "trip": [
+   {
+    "masa": "8.30 pagi",
+    "nama": "Trip klinik 1"
+   },
+   {
+    "masa": "2.30 petang",
+    "nama": "Trip klinik 2 (Isnin - Khamis)"
+   },
+   {
+    "masa": "2.45 petang",
+    "nama": "Trip klinik 2 (Jumaat)"
+   }
+  ],
+  "arahan": [
+   "Isi borang e-Klinik Pelajar KPMBP sebelum ke klinik atau hospital, termasuk untuk menghadiri temujanji (berkuat kuasa 27 April 2026).",
+   "Selepas mengisi borang, tunggu di kafe 30 minit sebelum waktu trip."
+  ]
+ },
+ "pimpinan": [
+  {
+   "nama": "En. Mohd Hakim bin Hafiz",
+   "jawatan": "Timbalan Pengarah HEP",
+   "foto": "foto/P01.jpg"
+  },
+  {
+   "felo": "F03",
+   "jawatan": "Ketua Felo"
+  },
+  {
+   "felo": "F09",
+   "jawatan": "Timbalan Ketua Felo"
+  }
+ ],
+ "sesiBulan": {
+  "2026-11": "Sesi 2 2026/2027",
+  "2026-12": "Sesi 3 2026/2027"
+ }
+}
