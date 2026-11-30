@@ -4,8 +4,8 @@
   "singkatan": "KPMBP",
   "asrama": "Asrama Pelajar KPMBP",
   "kemaskini": "2026-11-30",
-  "contoh": true,
-  "pin": "1234",
+  "contoh": false,
+  "pin": "565465",
   "sesi": "Sesi 3 2026/2027",
   "syifKerja": "5.00 petang - 7.59 pagi",
   "syifMinggu": "24 jam"
