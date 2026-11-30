@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Felo Asrama KPMBP</title>
-<meta name="theme-color" content="#8e1b2f">
+<meta name="theme-color" content="#1f3a68">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="foto/ikon-192.png">
 <link rel="apple-touch-icon" href="foto/ikon-180.png">
@@ -19,7 +19,7 @@
    PICTURE: tonight's duty board as a big key tag; a building cross-section of floors
    COLOUR and TYPE: crimson field, white paper, teal accent; Plus Jakarta Sans
    LAYOUT: app shell, top band, card content, bottom tab bar on phones */
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f6,#121216);--card:light-dark(#fff,#1c1c22);--ink:light-dark(#1b1b22,#ececf1);--mute:light-dark(#5d5d6b,#a3a3b2);--line:light-dark(#e3e3ea,#2c2c36);--red:#8e1b2f;--red2:light-dark(#b3263e,#d9475f);--teal:light-dark(#00857f,#2fc4bb);--tint:light-dark(#fbeef0,#2a1a1e);--amber:light-dark(#9a5a00,#f0b44c);--amtint:light-dark(#fff4e0,#2b2214)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#121418);--card:light-dark(#fff,#1c1c22);--ink:light-dark(#1b1b22,#ececf1);--mute:light-dark(#5d5d6b,#a3a3b2);--line:light-dark(#e3e3ea,#2c2c36);--red:#1f3a68;--red2:light-dark(#2b4f8a,#8fb0e6);--alert:light-dark(#b4232f,#e5606b);--teal:light-dark(#00857f,#2fc4bb);--tint:light-dark(#eaf0f8,#1a2335);--amber:light-dark(#9a5a00,#f0b44c);--amtint:light-dark(#fff4e0,#2b2214)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -69,11 +69,11 @@ main{max-width:1100px;margin:-44px auto 0;padding:0 max(4vw,16px)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .ann{border-radius:14px;padding:14px 16px;border:1px solid var(--line);margin-bottom:10px;background:var(--card)}
-.ann.penting{border-color:var(--red2);background:var(--tint)}
+.ann.penting{border-color:var(--alert);background:light-dark(#fdf1f2,#2a1a1e)}
 .ann.amaran{border-color:var(--amber);background:var(--amtint)}
 .chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--line);margin-right:6px}
-.chip.penting{background:var(--red2);color:#fff}.chip.amaran{background:var(--amber);color:#fff}.chip.info{background:var(--teal);color:#fff}
-.alertbar{display:flex;gap:10px;align-items:center;background:var(--red2);color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-weight:600;text-decoration:none}
+.chip.penting{background:var(--alert);color:#fff}.chip.duty{background:var(--red2);color:light-dark(#fff,#0f1a2e)}.chip.sby{background:light-dark(#d7f1ee,#163b39);color:light-dark(#00625d,#7fe0d8)}.chip.amaran{background:var(--amber);color:#fff}.chip.info{background:var(--teal);color:#fff}
+.alertbar{display:flex;gap:10px;align-items:center;background:light-dark(#fdf1f2,#2a1a1e);color:light-dark(#8a1c25,#f3a7ad);border:1px solid light-dark(#f3c9cd,#5a2a30);box-shadow:inset 4px 0 0 var(--alert);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-weight:600;text-decoration:none}
 .quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .quick a{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-weight:700}
 .quick svg{width:26px;height:26px;color:var(--red2)}
@@ -94,7 +94,7 @@ textarea{min-height:90px}
 .day.wk{background:var(--amtint)}.day.today{border:2px solid var(--red2);background:var(--tint)}
 .day.mine,.ag.mine{box-shadow:inset 0 0 0 3px var(--ink)}
 .pill{display:block;font-size:12px;font-weight:700;line-height:1.25;padding:3px 6px;border-radius:7px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill[title]{cursor:pointer}.pill.dt{background:var(--red2);color:#fff}
+.pill[title]{cursor:pointer}.pill.dt{background:var(--red2);color:light-dark(#fff,#0f1a2e)}
 .pill.sb{background:light-dark(#d7f1ee,#163b39);color:light-dark(#00625d,#7fe0d8);box-shadow:inset 3px 0 0 var(--teal)}
 .legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.legend .pill{display:inline-block;margin:0;font-size:13px;padding:4px 10px}
 .vt{margin-left:auto;display:flex;gap:6px}
@@ -1554,7 +1554,7 @@ const activeAnn=()=>{const t=ymd(today());return D.pengumuman.filter(a=>!a.tamat
 const annHtml=a=>`<div class="ann ${esc(a.tahap)}"><span class="chip ${esc(a.tahap)}">${({penting:'Penting',amaran:'Amaran',info:'Makluman'})[a.tahap]||'Makluman'}</span><span class="mute">${fmt(a.tarikh)}</span><h3 style="font-size:18px;margin:8px 0 4px">${esc(a.tajuk)}</h3><div>${esc(a.isi)}</div></div>`;
 const contoh=()=>D.info.contoh?'<p class="note">Data dalam aplikasi ini ialah contoh dan akan digantikan dengan maklumat sebenar oleh Ketua Felo.</p>':'';
 const link=(u,label,cls='pri')=>u?`<a class="btn ${cls}" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>`:`<span class="btn" aria-disabled="true">${label}</span><p class="note">Pautan belum ditetapkan.</p>`;
-const personRow=(f,extra='',role='')=>`<div class="person">${avatar(f)}<div>${role?`<span class="chip ${role===ROLE[0]?'penting':''}" style="margin-bottom:4px">${role}</span>`:''}<b>${esc(nm(f))}</b><span class="mute">${esc(f?[f.jawatan,f.blok&&'Blok '+f.blok,f.aras&&'Aras '+f.aras].filter(Boolean).join(' · '):'')}${extra}</span>${f?contact(f.telefon):''}</div></div>`;
+const personRow=(f,extra='',role='')=>`<div class="person">${avatar(f)}<div>${role?`<span class="chip ${role===ROLE[0]?'duty':'sby'}" style="margin-bottom:4px">${role}</span>`:''}<b>${esc(nm(f))}</b><span class="mute">${esc(f?[f.jawatan,f.blok&&'Blok '+f.blok,f.aras&&'Aras '+f.aras].filter(Boolean).join(' · '):'')}${extra}</span>${f?contact(f.telefon):''}</div></div>`;
 
 const V={};
 V.utama=()=>{
@@ -1573,7 +1573,7 @@ V.utama=()=>{
 V.pengumuman=V.utama;
 V.felo=()=>{const k=D.felo.filter(f=>/ketua/i.test(f.jawatan)),o=D.felo.filter(f=>!/ketua/i.test(f.jawatan));
  return `<section class="card"><div class="ttl"><h2>Barisan felo asrama</h2><span class="mute">${D.felo.length} orang felo</span></div>
- ${(D.pimpinan||[]).length?`<h3 style="font-size:18px;margin:0 0 10px">Kepimpinan Unit Felo</h3><div class="lead">${D.pimpinan.map(p=>{const f=p.felo?F(p.felo):{nama:p.nama,foto:p.foto,gelaran:''};return `<div class="card">${avatar(f)}<b>${esc(nm(f))}</b><span class="chip ${/ketua felo$/i.test(p.jawatan)?'penting':'info'}">${esc(p.jawatan)}</span>${p.felo&&f?contact(f.telefon):''}</div>`}).join('')}</div>`:''}
+ ${(D.pimpinan||[]).length?`<h3 style="font-size:18px;margin:0 0 10px">Kepimpinan Unit Felo</h3><div class="lead">${D.pimpinan.map(p=>{const f=p.felo?F(p.felo):{nama:p.nama,foto:p.foto,gelaran:''};return `<div class="card">${avatar(f)}<b>${esc(nm(f))}</b><span class="chip ${/ketua felo$/i.test(p.jawatan)?'duty':'info'}">${esc(p.jawatan)}</span>${p.felo&&f?contact(f.telefon):''}</div>`}).join('')}</div>`:''}
  <input type="search" id="q" placeholder="Cari nama felo, blok atau aras" aria-label="Cari felo" style="margin-top:14px">
  <div id="fl" style="margin-top:10px"></div></section>`};
 const feloList=q=>{q=(q||'').toLowerCase();const r=D.felo.filter(f=>(nm(f)+' '+f.blok+' '+f.aras+' '+f.jawatan).toLowerCase().includes(q)).sort(byBlok);
