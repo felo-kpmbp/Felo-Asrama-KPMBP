@@ -4,8 +4,8 @@
   "singkatan": "KPMBP",
   "asrama": "Asrama Pelajar KPMBP",
   "kemaskini": "2026-11-30",
-  "contoh": false,
-  "pin": "565465",
+  "contoh": true,
+  "pin": "1234",
   "sesi": "Sesi 3 2026/2027",
   "syifKerja": "5.00 petang - 7.59 pagi",
   "syifMinggu": "24 jam"
@@ -845,45 +845,28 @@
  },
  "peraturan": [
   {
-   "kategori": "Waktu dan kehadiran",
+   "kategori": "35. Tanggungjawab siswa di asrama",
+   "label": true,
    "item": [
-    "Pelajar mesti berada di asrama sebelum 10.30 malam pada hari kuliah.",
-    "Semakan kehadiran dibuat oleh ketua aras setiap malam pada 10.30 malam.",
-    "Lampu bilik dipadamkan pada 12.00 tengah malam."
+    "(a) Seseorang siswa hendaklah mematikan suis peralatan elektrik dan menutup pili air sebelum meninggalkan bilik di asrama;",
+    "(b) melaporkan dengan segera kepada Felo atau Ketua Felo atau kakitangan asrama sekiranya didapati mana-mana siswa menghidap atau disyaki menghidap penyakit berjangkit;",
+    "(c) bertanggungjawab ke atas kebersihan bilik tidur, kawasan sekitar asrama dan bilik air;",
+    "(d) memastikan kelengkapan dan kemudahan atau fasiliti yang disediakan berada dalam keadaan yang baik;",
+    "(e) mematuhi semua arahan atau peraturan bertulis atau lisan atau apa-apa yang munasabah berkaitan asrama yang diarahkan dari semasa ke semasa oleh pihak Kolej;",
+    "(f) tiada seseorang siswa boleh mengalih atau memindah atau mengubah mana-mana alat, fasiliti atau kemudahan asrama tanpa kebenaran pihak Kolej terlebih dahulu;",
+    "(g) tiada seseorang siswa boleh menampal atau menyangkut atau melukis atau mempamerkan apa-apa yang boleh menyebabkan kerosakkan ke atas bilik asrama atau kawasan asrama;",
+    "(h) tiada seseorang siswa boleh membawa masuk atau memiliki atau mengguna mana-mana peralatan elektrik atau elektronik yang tidak diluluskan oleh pihak Kolej;",
+    "(i) tiada seseorang siswa atau kumpulan siswa dengan apa-apa cara boleh berbuat bising atau kacau ganggu kepada penghuni lain atau mana-mana orang pada bila-bila masa;",
+    "(j) tiada seseorang siswa boleh menggantung atau menyidai pakaian di koridor atau di tempat awam atau mana-mana dalam kawasan asrama kecuali di tempat yang ditentukan oleh pihak Kolej;",
+    "(k) tiada seseorang siswa boleh memakai pakaian yang tidak sopan, menjolok mata, ketat, nipis dan/atau tidak menutup aurat ketika berada di kawasan asrama dan kampus;",
+    "(l) tiada seseorang siswa boleh memiliki atau di bawah jagaannya atau kawalannya apa-apa jenis binatang di dalam biliknya atau kawasan asrama."
    ]
   },
   {
-   "kategori": "Keluar asrama",
+   "kategori": "34. Bermalam di luar asrama",
+   "label": true,
    "item": [
-    "Keluar asrama pada waktu malam atau bermalam di luar memerlukan kebenaran felo bertugas.",
-    "Isi borang keluar asrama sekurang-kurangnya sehari lebih awal.",
-    "Waris perlu dimaklumkan untuk keluar bermalam."
-   ]
-  },
-  {
-   "kategori": "Larangan",
-   "item": [
-    "Merokok dan vape di kawasan asrama.",
-    "Memasak dan menggunakan peralatan elektrik berkuasa tinggi di dalam bilik.",
-    "Membawa masuk pelawat, terutamanya berlainan jantina, ke kawasan bilik.",
-    "Menyimpan senjata, dadah atau bahan larangan."
-   ]
-  },
-  {
-   "kategori": "Kebersihan dan harta benda",
-   "item": [
-    "Bilik dan koridor mesti sentiasa bersih dan kemas.",
-    "Sampah dibuang ke tong yang disediakan sebelum 8.00 pagi.",
-    "Kerosakan harta benda asrama mesti dilaporkan segera melalui borang aduan.",
-    "Kerosakan yang disengajakan akan dikenakan ganti rugi."
-   ]
-  },
-  {
-   "kategori": "Keselamatan",
-   "item": [
-    "Jangan menghalang laluan kecemasan dan pintu kebakaran.",
-    "Kunci bilik apabila keluar dan jaga barang berharga.",
-    "Laporkan sebarang kejadian kepada felo bertugas atau pengawal keselamatan."
+    "Seseorang siswa yang menetap dalam asrama yang ingin bermalam di luar asrama mestilah mengisi borang kebenaran bermalam dan mendapatkan kebenaran bertulis daripada Pegawai Mengawal Pusat atau Timbalan Pengarah atau orang yang diberi kuasa."
    ]
   }
  ],
@@ -1013,5 +996,6 @@
  "sesiBulan": {
   "2026-11": "Sesi 2 2026/2027",
   "2026-12": "Sesi 3 2026/2027"
- }
+ },
+ "sumberPeraturan": "Peraturan Tatatertib Siswa Kolej Profesional MARA & Kolej MARA (©2023 Bahagian Pendidikan Tinggi MARA), muka surat 16"
 }

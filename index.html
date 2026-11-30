@@ -106,7 +106,7 @@ textarea{min-height:90px}
 details{border-top:1px solid var(--line);padding:4px 0}
 details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
-details ol,details ul{margin:0 0 12px;padding-left:22px}details li{margin:4px 0}
+details ol,details ul{margin:0 0 12px;padding-left:22px}details ol.lbl{list-style:none;padding-left:0}details ol.lbl li{padding-left:2.2em;text-indent:-2.2em;margin:8px 0}details li{margin:4px 0}
 mark{background:var(--amtint);color:inherit}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
 .bnav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:none;grid-template-columns:repeat(6,minmax(0,1fr));z-index:20;padding-bottom:env(safe-area-inset-bottom)}
@@ -985,45 +985,28 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  },
  "peraturan": [
   {
-   "kategori": "Waktu dan kehadiran",
+   "kategori": "35. Tanggungjawab siswa di asrama",
+   "label": true,
    "item": [
-    "Pelajar mesti berada di asrama sebelum 10.30 malam pada hari kuliah.",
-    "Semakan kehadiran dibuat oleh ketua aras setiap malam pada 10.30 malam.",
-    "Lampu bilik dipadamkan pada 12.00 tengah malam."
+    "(a) Seseorang siswa hendaklah mematikan suis peralatan elektrik dan menutup pili air sebelum meninggalkan bilik di asrama;",
+    "(b) melaporkan dengan segera kepada Felo atau Ketua Felo atau kakitangan asrama sekiranya didapati mana-mana siswa menghidap atau disyaki menghidap penyakit berjangkit;",
+    "(c) bertanggungjawab ke atas kebersihan bilik tidur, kawasan sekitar asrama dan bilik air;",
+    "(d) memastikan kelengkapan dan kemudahan atau fasiliti yang disediakan berada dalam keadaan yang baik;",
+    "(e) mematuhi semua arahan atau peraturan bertulis atau lisan atau apa-apa yang munasabah berkaitan asrama yang diarahkan dari semasa ke semasa oleh pihak Kolej;",
+    "(f) tiada seseorang siswa boleh mengalih atau memindah atau mengubah mana-mana alat, fasiliti atau kemudahan asrama tanpa kebenaran pihak Kolej terlebih dahulu;",
+    "(g) tiada seseorang siswa boleh menampal atau menyangkut atau melukis atau mempamerkan apa-apa yang boleh menyebabkan kerosakkan ke atas bilik asrama atau kawasan asrama;",
+    "(h) tiada seseorang siswa boleh membawa masuk atau memiliki atau mengguna mana-mana peralatan elektrik atau elektronik yang tidak diluluskan oleh pihak Kolej;",
+    "(i) tiada seseorang siswa atau kumpulan siswa dengan apa-apa cara boleh berbuat bising atau kacau ganggu kepada penghuni lain atau mana-mana orang pada bila-bila masa;",
+    "(j) tiada seseorang siswa boleh menggantung atau menyidai pakaian di koridor atau di tempat awam atau mana-mana dalam kawasan asrama kecuali di tempat yang ditentukan oleh pihak Kolej;",
+    "(k) tiada seseorang siswa boleh memakai pakaian yang tidak sopan, menjolok mata, ketat, nipis dan/atau tidak menutup aurat ketika berada di kawasan asrama dan kampus;",
+    "(l) tiada seseorang siswa boleh memiliki atau di bawah jagaannya atau kawalannya apa-apa jenis binatang di dalam biliknya atau kawasan asrama."
    ]
   },
   {
-   "kategori": "Keluar asrama",
+   "kategori": "34. Bermalam di luar asrama",
+   "label": true,
    "item": [
-    "Keluar asrama pada waktu malam atau bermalam di luar memerlukan kebenaran felo bertugas.",
-    "Isi borang keluar asrama sekurang-kurangnya sehari lebih awal.",
-    "Waris perlu dimaklumkan untuk keluar bermalam."
-   ]
-  },
-  {
-   "kategori": "Larangan",
-   "item": [
-    "Merokok dan vape di kawasan asrama.",
-    "Memasak dan menggunakan peralatan elektrik berkuasa tinggi di dalam bilik.",
-    "Membawa masuk pelawat, terutamanya berlainan jantina, ke kawasan bilik.",
-    "Menyimpan senjata, dadah atau bahan larangan."
-   ]
-  },
-  {
-   "kategori": "Kebersihan dan harta benda",
-   "item": [
-    "Bilik dan koridor mesti sentiasa bersih dan kemas.",
-    "Sampah dibuang ke tong yang disediakan sebelum 8.00 pagi.",
-    "Kerosakan harta benda asrama mesti dilaporkan segera melalui borang aduan.",
-    "Kerosakan yang disengajakan akan dikenakan ganti rugi."
-   ]
-  },
-  {
-   "kategori": "Keselamatan",
-   "item": [
-    "Jangan menghalang laluan kecemasan dan pintu kebakaran.",
-    "Kunci bilik apabila keluar dan jaga barang berharga.",
-    "Laporkan sebarang kejadian kepada felo bertugas atau pengawal keselamatan."
+    "Seseorang siswa yang menetap dalam asrama yang ingin bermalam di luar asrama mestilah mengisi borang kebenaran bermalam dan mendapatkan kebenaran bertulis daripada Pegawai Mengawal Pusat atau Timbalan Pengarah atau orang yang diberi kuasa."
    ]
   }
  ],
@@ -1153,7 +1136,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  "sesiBulan": {
   "2026-11": "Sesi 2 2026/2027",
   "2026-12": "Sesi 3 2026/2027"
- }
+ },
+ "sumberPeraturan": "Peraturan Tatatertib Siswa Kolej Profesional MARA & Kolej MARA (©2023 Bahagian Pendidikan Tinggi MARA), muka surat 16"
 }</script>
 <script>
 {
@@ -1245,10 +1229,10 @@ const calHtml=(k,mine)=>{const m=D.jadual[k];if(!m)return '<p>Tiada jadual.</p>'
  m.forEach((e,i)=>{const ds=`${k}-${pad(i+1)}`;const dt=new Date(y,mo-1,i+1);h+=`<div class="day ${wknd(dt)?'wk':''} ${ds===t?'today':''} ${mine&&(e.felo||[]).includes(mine)?'mine':''}"><span class="d">${i+1}</span>${(e.felo||[]).map((id,j)=>pill(id,j,false)).join('')}${e.catatan?`<span class="n c">${esc(e.catatan)}</span>`:''}</div>`});
  return `<div class="cal">${h}</div>`};
 V.peraturan=()=>`<section class="card"><div class="ttl"><h2>Peraturan asrama</h2><span class="mute">${D.peraturan.reduce((n,c)=>n+c.item.length,0)} peraturan</span></div>
- <input type="search" id="pq" placeholder="Cari peraturan, contoh: vape, keluar, masak" aria-label="Cari peraturan"><div id="pl" style="margin-top:10px"></div></section>${contoh()}`;
+ <input type="search" id="pq" placeholder="Cari peraturan, contoh: elektrik, pakaian, bermalam" aria-label="Cari peraturan"><div id="pl" style="margin-top:10px"></div>${D.sumberPeraturan?`<p class="note">Sumber: ${esc(D.sumberPeraturan)}</p>`:''}</section>`;
 const ruleList=q=>{q=(q||'').trim().toLowerCase();const hi=s=>{const e=esc(s);if(!q)return e;const i=s.toLowerCase().indexOf(q);return i<0?e:esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
  const cats=D.peraturan.map(c=>({...c,item:c.item.filter(x=>!q||x.toLowerCase().includes(q)||c.kategori.toLowerCase().includes(q))})).filter(c=>c.item.length);
- return cats.length?cats.map((c,i)=>`<details ${q||i===0?'open':''}><summary>${esc(c.kategori)} <span class="mute">(${c.item.length})</span></summary><ol>${c.item.map(x=>`<li>${hi(x)}</li>`).join('')}</ol></details>`).join(''):'<p class="mute">Tiada peraturan sepadan.</p>'};
+ return cats.length?cats.map((c,i)=>`<details ${q||i===0?'open':''}><summary>${esc(c.kategori)} <span class="mute">(${c.item.length})</span></summary><ol ${c.label?'class="lbl"':''}>${c.item.map(x=>`<li>${hi(x)}</li>`).join('')}</ol></details>`).join(''):'<p class="mute">Tiada peraturan sepadan.</p>'};
 V.aduan=()=>`<section class="card"><div class="ttl"><h2>Aduan kerosakan asrama</h2></div><p>Laporkan kerosakan seperti lampu, kipas, paip, tandas, pintu atau tingkap. Sediakan maklumat ini sebelum mengisi borang:</p>
  <ol><li>Blok, aras dan nombor bilik</li><li>Jenis kerosakan dan lokasi tepat</li><li>Gambar kerosakan (jika ada)</li><li>Nombor telefon untuk dihubungi</li></ol>
  <div class="acts">${link(D.pautan.aduan,'Buka borang aduan kerosakan')}</div><p class="note">Kerosakan yang membahayakan (litar pintas, kebocoran besar) perlu dimaklumkan terus kepada felo bertugas.</p></section>
@@ -1264,6 +1248,7 @@ V.klinik=()=>{const k=D.klinik||{};return `<section class="card"><div class="ttl
 V.pulang=()=>`<section class="card"><div class="ttl"><h2>Borang pulang bermalam awal</h2></div>
  <p style="margin-top:0">Untuk pelajar yang perlu pulang bermalam lebih awal daripada jadual biasa.</p>
  <div class="acts" style="margin-bottom:6px">${link(D.pautan.pulangAwal,'Buka borang (PDF)')}</div>
+ <p class="note" style="margin-top:0">Rujuk Peraturan 34 (Bermalam di luar asrama) di menu <a href="#peraturan">Peraturan</a>.</p>
  <h3 style="font-size:18px;margin:18px 0 6px">Cara memohon</h3>
  <ol><li>Muat turun dan cetak borang.</li><li>Isi semua maklumat: nama, no. ID pelajar, nama mentor, no. bilik, no. telefon pelajar dan ibu bapa/penjaga, tarikh keluar dan masuk kolej, serta sebab pulang awal.</li><li>Jika alasan ialah tiada kelas, dapatkan tandatangan pensyarah berkenaan (ruang untuk 4 pensyarah).</li><li>Dapatkan tandatangan dan nama TPHEP, Ketua Felo atau felo.</li><li><b>Serahkan borang kepada pengawal keselamatan semasa scan keluar pulang bermalam.</b></li></ol></section>`;
 V.harian=()=>`<section class="card"><div class="ttl"><h2>Jadual harian asrama</h2><span class="mute">Hari kuliah</span></div><div class="list">${D.harian.map(h=>`<div class="row"><time>${esc(h.masa)}</time><div>${esc(h.aktiviti)}</div></div>`).join('')}</div>${contoh()}</section>`;
