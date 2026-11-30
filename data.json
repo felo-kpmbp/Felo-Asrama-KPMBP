@@ -1338,5 +1338,26 @@
  ],
  "infografik": "foto/infografik-barang.jpg",
  "unitNota": "Pejabat Unit Asrama terletak di tingkat atas kafe. Urusan pelajar 8.00 pagi hingga 5.00 petang.",
- "arasNota": "Ketua Aras menghuni bilik 06/07 setiap aras. Setiap aras ada 2 anggota Emergency Response Team (ERT). Pelajar wajib menyertai kumpulan WhatsApp aras masing-masing."
+ "arasNota": "Ketua Aras menghuni bilik 06/07 setiap aras. Setiap aras ada 2 anggota Emergency Response Team (ERT). Pelajar wajib menyertai kumpulan WhatsApp aras masing-masing.",
+ "halPeraturan": [
+  "dokumen/hal/p-01.jpg",
+  "dokumen/hal/p-02.jpg",
+  "dokumen/hal/p-03.jpg",
+  "dokumen/hal/p-04.jpg",
+  "dokumen/hal/p-05.jpg",
+  "dokumen/hal/p-06.jpg",
+  "dokumen/hal/p-07.jpg",
+  "dokumen/hal/p-08.jpg",
+  "dokumen/hal/p-09.jpg",
+  "dokumen/hal/p-10.jpg",
+  "dokumen/hal/p-11.jpg",
+  "dokumen/hal/p-12.jpg",
+  "dokumen/hal/p-13.jpg",
+  "dokumen/hal/p-14.jpg",
+  "dokumen/hal/p-15.jpg",
+  "dokumen/hal/p-16.jpg"
+ ],
+ "halPulangAwal": [
+  "borang/hal/p-1.jpg"
+ ]
 }
