@@ -114,7 +114,7 @@ mark{background:var(--amtint);color:inherit}
 .bnav a.on{color:var(--red2)}.bnav svg{width:24px;height:24px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:50;padding:16px}
 .modal.open{display:grid}
-.modal .card{max-width:520px;width:100%;margin:0;max-height:85vh;overflow:auto}
+.modal .card{max-width:520px;width:100%;margin:0;max-height:90vh;overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .scroll{overflow-x:auto}
 .fld{display:grid;gap:6px;margin-bottom:12px}.fld label{font-weight:700;font-size:14px}
@@ -1478,7 +1478,28 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  ],
  "infografik": "foto/infografik-barang.jpg",
  "unitNota": "Pejabat Unit Asrama terletak di tingkat atas kafe. Urusan pelajar 8.00 pagi hingga 5.00 petang.",
- "arasNota": "Ketua Aras menghuni bilik 06/07 setiap aras. Setiap aras ada 2 anggota Emergency Response Team (ERT). Pelajar wajib menyertai kumpulan WhatsApp aras masing-masing."
+ "arasNota": "Ketua Aras menghuni bilik 06/07 setiap aras. Setiap aras ada 2 anggota Emergency Response Team (ERT). Pelajar wajib menyertai kumpulan WhatsApp aras masing-masing.",
+ "halPeraturan": [
+  "dokumen/hal/p-01.jpg",
+  "dokumen/hal/p-02.jpg",
+  "dokumen/hal/p-03.jpg",
+  "dokumen/hal/p-04.jpg",
+  "dokumen/hal/p-05.jpg",
+  "dokumen/hal/p-06.jpg",
+  "dokumen/hal/p-07.jpg",
+  "dokumen/hal/p-08.jpg",
+  "dokumen/hal/p-09.jpg",
+  "dokumen/hal/p-10.jpg",
+  "dokumen/hal/p-11.jpg",
+  "dokumen/hal/p-12.jpg",
+  "dokumen/hal/p-13.jpg",
+  "dokumen/hal/p-14.jpg",
+  "dokumen/hal/p-15.jpg",
+  "dokumen/hal/p-16.jpg"
+ ],
+ "halPulangAwal": [
+  "borang/hal/p-1.jpg"
+ ]
 }</script>
 <script>
 {
@@ -1571,8 +1592,8 @@ const calHtml=(k,mine)=>{const m=D.jadual[k];if(!m)return '<p>Tiada jadual.</p>'
  return `<div class="cal">${h}</div>`};
 V.peraturan=()=>`<section class="card"><div class="ttl"><h2>Peraturan asrama dan kawasan kolej</h2><span class="mute">${D.peraturan.length} bahagian</span></div>
  ${(D.hadMasa||[]).length?`<details class="hm" open><summary>Had masa penting</summary><div class="list">${D.hadMasa.map(([a,b])=>`<div class="row"><div>${esc(a)}</div><b>${esc(b)}</b></div>`).join('')}</div></details>`:''}
- <div class="acts" style="margin:12px 0">${D.pautan.peraturanPdf?link(D.pautan.peraturanPdf,'Buka dokumen penuh (PDF)','tl'):''}${D.infografik?`<button class="btn" id="info">Infografik barang asrama</button>`:''}</div>
- <input type="search" id="pq" placeholder="Cari peraturan, contoh: outing, denda, cerek, kereta" aria-label="Cari peraturan"><div id="pl" style="margin-top:10px"></div>${D.sumberPeraturan?`<p class="note">Sumber: ${esc(D.sumberPeraturan)}</p>`:''}</section>`;
+ <div class="acts" style="margin:12px 0">${(D.halPeraturan||[]).length?`<button class="btn tl" data-doc="peraturan">Baca dokumen penuh</button>`:''}${D.infografik?`<button class="btn" id="info">Infografik barang asrama</button>`:''}</div>
+ <input type="search" id="pq" placeholder="Cari peraturan, contoh: outing, denda, cerek, kereta" aria-label="Cari peraturan"><div id="pl" style="margin-top:10px"></div>${D.pautan.peraturanPdf?`<p class="note"><a href="${esc(D.pautan.peraturanPdf)}" target="_blank" rel="noopener">Muat turun fail PDF asal</a></p>`:''}${D.sumberPeraturan?`<p class="note">Sumber: ${esc(D.sumberPeraturan)}</p>`:''}</section>`;
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const ruleList=q=>{q=(q||'').trim().toLowerCase();const plain=s=>s.replace(/\*\*/g,'');const hi=s=>{if(!q)return md(s);const p=plain(s),i=p.toLowerCase().indexOf(q);return i<0?esc(p):esc(p.slice(0,i))+'<mark>'+esc(p.slice(i,i+q.length))+'</mark>'+esc(p.slice(i+q.length))};
  const cats=D.peraturan.map(c=>({...c,item:c.item.filter(x=>!q||plain(x).toLowerCase().includes(q)||c.kategori.toLowerCase().includes(q))})).filter(c=>c.item.length);
@@ -1580,7 +1601,7 @@ const ruleList=q=>{q=(q||'').trim().toLowerCase();const plain=s=>s.replace(/\*\*
 V.aduan=()=>`<section class="card"><div class="ttl"><h2>Aduan kerosakan asrama</h2></div><p>Laporkan kerosakan seperti lampu, kipas, paip, tandas, pintu atau tingkap. Sediakan maklumat ini sebelum mengisi borang:</p>
  <ol><li>Blok, aras dan nombor bilik</li><li>Jenis kerosakan dan lokasi tepat</li><li>Gambar kerosakan (jika ada)</li><li>Nombor telefon untuk dihubungi</li></ol>
  <div class="acts">${link(D.pautan.aduan,'Buka borang aduan kerosakan')}</div><p class="note">Kerosakan yang membahayakan (litar pintas, kebocoran besar) perlu dimaklumkan terus kepada felo bertugas.</p></section>
- <section class="card"><div class="ttl"><h2>Borang lain</h2></div><div class="two"><div><h3 style="font-size:17px">Kebenaran keluar asrama</h3><p class="mute">Untuk keluar malam atau bermalam di luar.</p>${link(D.pautan.keluar,'Borang keluar asrama','tl')}</div><div><h3 style="font-size:17px">Maklum balas dan cadangan</h3><p class="mute">Cadangan untuk menambah baik asrama.</p>${link(D.pautan.maklumbalas,'Borang maklum balas','tl')}</div></div></section>`;
+ `;
 V.kecemasan=()=>`<section class="card"><div class="ttl"><h2>Nombor kecemasan</h2></div>${D.kecemasan.map(k=>`<div class="person"><div class="av" style="background:var(--red)">${svg('phone').replace('<svg','<svg style="width:22px;height:22px"')}</div><div><b>${esc(k.nama)}</b>${contact(k.telefon)}</div></div>`).join('')}
  ${(()=>{const t=dutyOn(today());return ppl(t).length?`<h3 style="font-size:18px;margin:18px 0 4px">Felo bertugas hari ini</h3>${t.felo.map((id,i)=>id?personRow(F(id),'',ROLE[i]):'').join('')}`:''})()}</section>`;
 V.klinik=()=>{const k=D.klinik||{};return `<section class="card"><div class="ttl"><h2>Urusan klinik</h2><span class="mute">Waktu pejabat</span></div>
@@ -1591,13 +1612,13 @@ V.klinik=()=>{const k=D.klinik||{};return `<section class="card"><div class="ttl
  <p class="note">Di luar waktu pejabat atau ketika kecemasan, hubungi felo bertugas atau talian 999.</p></section>`};
 V.pulang=()=>`<section class="card"><div class="ttl"><h2>Borang pulang bermalam awal</h2></div>
  <p style="margin-top:0">Kebiasaannya pulang bermalam selepas tamat kuliah hari Jumaat. Pulang awal dibenarkan jika pensyarah membatalkan kelas, pensyarah berkursus atau tiada kelas pada hari Jumaat.</p>
- <div class="acts" style="margin-bottom:6px">${link(D.pautan.pulangAwal,'Buka borang (PDF)')}</div>
+ <div class="acts" style="margin-bottom:6px">${(D.halPulangAwal||[]).length?`<button class="btn pri" data-doc="pulang">Lihat borang</button>`:''}${D.pautan.pulangAwal?`<a class="btn" href="${esc(D.pautan.pulangAwal)}" target="_blank" rel="noopener">Muat turun PDF untuk dicetak</a>`:''}</div>
  <h3 style="font-size:18px;margin:18px 0 6px">Cara memohon</h3>
  <ol><li>Dapatkan borang daripada MPP atau Ketua Aras, atau cetak borang di atas.</li><li>Isi semua maklumat: nama, no. ID pelajar, nama mentor, no. bilik, no. telefon pelajar dan ibu bapa/penjaga, tarikh keluar dan masuk kolej, serta sebab pulang awal.</li><li>Dapatkan tandatangan pensyarah / Ketua Jabatan / mana-mana pensyarah jabatan yang sama yang boleh mengesahkan.</li><li>Dapatkan tandatangan <b>mana-mana felo</b> (atau TPHEP / Ketua Felo).</li><li><b>Serahkan borang kepada pengawal semasa imbas kad ID keluar.</b></li></ol>
  <p class="note">Dilarang menggunakan waktu pulang bermalam sebagai waktu outing. Jika ada program kolej, pelajar tidak dibenarkan pulang bermalam.</p></section>`;
 V.harian=()=>`<section class="card"><div class="ttl"><h2>Jadual harian asrama</h2><span class="mute">Hari kuliah</span></div><div class="list">${D.harian.map(h=>`<div class="row"><time>${esc(h.masa)}</time><div>${esc(h.aktiviti)}</div></div>`).join('')}</div>${contoh()}</section>`;
 V.faq=()=>`<section class="card"><div class="ttl"><h2>Soalan lazim</h2></div>${D.faq.map(f=>`<details><summary>${esc(f.s)}</summary><p style="margin-top:0">${esc(f.j)}</p></details>`).join('')}</section>`;
-V.lagi=()=>`<section class="card"><div class="ttl"><h2>Menu lain</h2></div><div class="quick">${[['aduan','Aduan dan borang','tool'],['klinik','Urusan klinik','plus'],['kecemasan','Nombor kecemasan','phone'],['pulang','Borang pulang bermalam awal','door'],['faq','Soalan lazim','help'],['admin','Kemas kini (Felo)','door']].map(([h,l,i])=>`<a href="#${h}">${svg(i)}${l}</a>`).join('')}</div>
+V.lagi=()=>`<section class="card"><div class="ttl"><h2>Menu lain</h2></div><div class="quick">${[['aduan','Aduan kerosakan','tool'],['klinik','Urusan klinik','plus'],['kecemasan','Nombor kecemasan','phone'],['pulang','Borang pulang bermalam awal','door'],['faq','Soalan lazim','help'],['admin','Kemas kini (Felo)','door']].map(([h,l,i])=>`<a href="#${h}">${svg(i)}${l}</a>`).join('')}</div>
  <p class="note">Kemas kini terakhir: ${fmt(D.info.kemaskini)}</p></section>`;
 
 /* ---------- Admin ---------- */
@@ -1667,6 +1688,9 @@ function popup(){if(location.hash==='#admin')return;const t=ymd(today());const p
  $('#modal').classList.add('open');const c=()=>{store.set('lihat_'+p.id,'1');$('#modal').classList.remove('open')};$('#mok').onclick=c;$('#mok').focus();$('#modal').onclick=e=>{if(e.target.id==='modal')c()};document.addEventListener('keydown',e=>{if(e.key==='Escape')c()},{once:true})}
 document.addEventListener('click',e=>{const p=e.target.closest('#calbox .pill[title]');if(p){toast(p.title);return}});
 document.addEventListener('click',e=>{const i=e.target.closest('.av img');if(!i)return;$('#mbody').innerHTML=`<img class="zoom" src="${esc(i.getAttribute('src'))}" alt=""><h2 id="mt" style="font-size:20px;text-align:center;margin:0 0 12px">${esc(i.dataset.nm)}</h2><div style="text-align:center"><button class="btn pri" id="mok">Tutup</button></div>`;const md=$('#modal');md.classList.add('open');const c=()=>md.classList.remove('open');$('#mok').onclick=c;$('#mok').focus();md.onclick=ev=>{if(ev.target===md)c()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;const k=b.dataset.doc,pg=k==='peraturan'?D.halPeraturan:D.halPulangAwal,tt=k==='peraturan'?'Peraturan Asrama dan Kawasan Kolej':'Borang Permohonan Pulang Bermalam Awal';
+ const m=$('#modal'),c=m.querySelector('.card');c.style.maxWidth='860px';$('#mbody').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-26px;background:var(--card);padding:6px 0 10px;z-index:1"><h2 id="mt" style="font-size:18px">${esc(tt)}</h2><button class="btn pri sm" id="mok">Tutup</button></div>${pg.map((p,i)=>`<img src="${esc(p)}" alt="Halaman ${i+1}" loading="lazy" style="width:100%;display:block;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#fff;aspect-ratio:910/1287">`).join('')}`;
+ m.classList.add('open');c.scrollTop=0;const x=()=>{m.classList.remove('open');c.style.maxWidth=''};$('#mok').onclick=x;m.onclick=ev=>{if(ev.target===m)x()}});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
 fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.felo&&!adm){D=j;render()}}).catch(()=>{}).finally(popup);
