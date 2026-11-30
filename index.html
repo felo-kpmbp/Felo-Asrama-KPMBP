@@ -73,6 +73,11 @@ main{max-width:1100px;margin:-44px auto 0;padding:0 max(4vw,16px)}
 .ann.amaran{border-color:var(--amber);background:var(--amtint)}
 .chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--line);margin-right:6px}
 .chip.penting{background:var(--alert);color:#fff}.chip.duty{background:var(--red2);color:light-dark(#fff,#0f1a2e)}.chip.sby{background:light-dark(#d7f1ee,#163b39);color:light-dark(#00625d,#7fe0d8)}.chip.amaran{background:var(--amber);color:#fff}.chip.info{background:var(--teal);color:#fff}
+.newbar{display:flex;gap:10px;align-items:center;background:light-dark(#e6f4f2,#123330);color:light-dark(#00534e,#8fe3da);border:1px solid light-dark(#b9e3de,#1f5a55);box-shadow:inset 4px 0 0 var(--teal);border-radius:14px;padding:12px 16px;margin-bottom:12px;text-decoration:none}
+.notif h3{font-size:18px;margin:0 0 4px}.notif p{margin:0 0 10px}.notif.on{border-color:var(--teal)}
+.chip.baru{background:var(--teal);color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-left:4px;vertical-align:top}
+.bnav a{position:relative}.bnav .dot{position:absolute;top:8px;left:calc(50% + 8px);margin:0;width:10px;height:10px;box-shadow:0 0 0 2px var(--card)}
 .alertbar{display:flex;gap:10px;align-items:center;background:light-dark(#fdf1f2,#2a1a1e);color:light-dark(#8a1c25,#f3a7ad);border:1px solid light-dark(#f3c9cd,#5a2a30);box-shadow:inset 4px 0 0 var(--alert);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-weight:600;text-decoration:none}
 .quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .quick a{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-weight:700}
@@ -154,7 +159,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   "pin": "1234",
   "sesi": "Sesi 3 2026/2027",
   "syifKerja": "5.00 petang - 7.59 pagi",
-  "syifMinggu": "24 jam"
+  "syifMinggu": "24 jam",
+  "onesignalAppId": "461bd678-c11b-4890-b23e-039c8216a395"
  },
  "pengumuman": [
   {
@@ -1551,16 +1557,27 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const today=()=>new Date();
 const dutyOn=d=>{const m=D.jadual[`${d.getFullYear()}-${pad(d.getMonth()+1)}`];return m?m[d.getDate()-1]:null};
 const activeAnn=()=>{const t=ymd(today());return D.pengumuman.filter(a=>!a.tamat||a.tamat>=t).sort((a,b)=>(b.pin-a.pin)||b.tarikh.localeCompare(a.tarikh))};
-const annHtml=a=>`<div class="ann ${esc(a.tahap)}"><span class="chip ${esc(a.tahap)}">${({penting:'Penting',amaran:'Amaran',info:'Makluman'})[a.tahap]||'Makluman'}</span><span class="mute">${fmt(a.tarikh)}</span><h3 style="font-size:18px;margin:8px 0 4px">${esc(a.tajuk)}</h3><div>${esc(a.isi)}</div></div>`;
+const sig=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return String(h)};
+const seenGet=()=>{try{return JSON.parse(store.get('dilihat')||'null')}catch(e){return null}};
+const seenSet=o=>store.set('dilihat',JSON.stringify(o));
+const nowSnap=()=>({ann:D.pengumuman.map(a=>a.id),jad:Object.fromEntries(Object.entries(D.jadual).map(([k,v])=>[k,sig(JSON.stringify(v))]))});
+let SEEN=null;
+const baru=()=>{if(!SEEN)return {ann:[],jad:[]};const n=nowSnap();return {ann:n.ann.filter(i=>!SEEN.ann.includes(i)),jad:Object.keys(n.jad).filter(k=>SEEN.jad[k]!==n.jad[k]).map(k=>({k,ubah:k in SEEN.jad}))}};
+const markJad=()=>{if(!SEEN)return;SEEN.jad=nowSnap().jad;seenSet(SEEN)};
+const markAnn=()=>{if(!SEEN)return;SEEN.ann=nowSnap().ann;seenSet(SEEN)};
+const blnNm=k=>{const [y,m]=k.split('-');return `${BLN[m-1]} ${y}`};
+const annHtml=a=>`<div class="ann ${esc(a.tahap)}">${annNew.includes(a.id)?'<span class="chip baru">Baharu</span>':''}<span class="chip ${esc(a.tahap)}">${({penting:'Penting',amaran:'Amaran',info:'Makluman'})[a.tahap]||'Makluman'}</span><span class="mute">${fmt(a.tarikh)}</span><h3 style="font-size:18px;margin:8px 0 4px">${esc(a.tajuk)}</h3><div>${esc(a.isi)}</div></div>`;
 const contoh=()=>D.info.contoh?'<p class="note">Data dalam aplikasi ini ialah contoh dan akan digantikan dengan maklumat sebenar oleh Ketua Felo.</p>':'';
 const link=(u,label,cls='pri')=>u?`<a class="btn ${cls}" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>`:`<span class="btn" aria-disabled="true">${label}</span><p class="note">Pautan belum ditetapkan.</p>`;
 const personRow=(f,extra='',role='')=>`<div class="person">${avatar(f)}<div>${role?`<span class="chip ${role===ROLE[0]?'duty':'sby'}" style="margin-bottom:4px">${role}</span>`:''}<b>${esc(nm(f))}</b><span class="mute">${esc(f?[f.jawatan,f.blok&&'Blok '+f.blok,f.aras&&'Aras '+f.aras].filter(Boolean).join(' · '):'')}${extra}</span>${f?contact(f.telefon):''}</div></div>`;
 
 const V={};
+let annNew=[];
 V.utama=()=>{
+ const B=baru();annNew=B.ann;
  const d=today(),t=dutyOn(d),tm=new Date(d);tm.setDate(d.getDate()+1);const t2=dutyOn(tm);
  const ann=activeAnn(),pen=ann.find(a=>a.tahap==='penting');
- return `${pen?`<a class="alertbar" href="#pengumuman">${svg('bell').replace('<svg','<svg style="width:22px;height:22px;flex:none"')}<span>${esc(pen.tajuk)}</span></a>`:''}
+ return `${B.jad.length?`<a class="newbar" href="#jadual">${svg('cal').replace('<svg','<svg style="width:22px;height:22px;flex:none"')}<span><b>Baharu:</b> ${B.jad.map(x=>`Jadual ${blnNm(x.k)} ${x.ubah?'dikemas kini':'dikeluarkan'}`).join(', ')}. Tekan untuk lihat.</span></a>`:''}${pen?`<a class="alertbar" href="#pengumuman">${svg('bell').replace('<svg','<svg style="width:22px;height:22px;flex:none"')}<span>${esc(pen.tajuk)}</span></a>`:''}
  <section class="card"><div class="duty">
   <div class="tag"><div class="when">${HARI[d.getDay()]}, ${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}</div><h3>Felo bertugas hari ini</h3><p class="mute" style="margin:6px 0 10px">Waktu bertugas ${esc(syif(d))}</p>${t&&t.catatan?`<p><span class="chip amaran">${esc(t.catatan)}</span></p>`:''}
    ${ppl(t).length?t.felo.map((id,i)=>id?personRow(F(id),'',ROLE[i]):'').join(''):'<p>Jadual untuk hari ini belum dikeluarkan. Rujuk felo aras atau hubungi Unit Asrama.</p>'+(D.unit||[]).map(u=>`<div class="person">${avatar({nama:u.nama.replace(/^(Pn|En|Cik)\.?\s*/,''),foto:u.foto})}<div><b>${esc(u.nama)}</b><span class="mute">Unit Asrama</span>${contact(u.telefon)}</div></div>`).join('')}</div>
@@ -1569,6 +1586,7 @@ V.utama=()=>{
     <a href="#aduan">${svg('tool')}Aduan kerosakan</a><a href="#klinik">${svg('plus')}Urusan klinik</a><a href="#kecemasan">${svg('phone')}Kecemasan</a><a href="#jadual">${svg('cal')}Jadual penuh</a>
    </div></div>
  </div></section>
+ ${pushCard()}
  <section class="card" id="pengumuman"><div class="ttl"><h2>Pengumuman</h2><span class="mute">${ann.length} aktif</span></div>${ann.length?ann.map(annHtml).join(''):'<p class="mute">Tiada pengumuman buat masa ini.</p>'}</section>${contoh()}`};
 V.pengumuman=V.utama;
 V.felo=()=>{const k=D.felo.filter(f=>/ketua/i.test(f.jawatan)),o=D.felo.filter(f=>!/ketua/i.test(f.jawatan));
@@ -1636,7 +1654,7 @@ V.admin=()=>{if(!adm)return `<section class="card" style="max-width:440px"><div 
  <p class="mute" style="margin-top:0">Perubahan berkuat kuasa serta-merta dalam pelayar ini. Untuk pelajar melihatnya, muat naik data.json baharu ke hosting (contoh GitHub Pages).</p>
  <div class="atabs">${T.map(([k,l])=>`<button class="btn sm ${k===atab?'pri':''}" data-at="${k}">${l}</button>`).join('')}</div><div id="ab">${AB[atab]()}</div></section>`};
 const AB={};
-AB.umum=()=>`<div class="two">${field('i_sesi','Sesi',D.info.sesi||'')}${field('i_sk','Waktu bertugas Isnin - Jumaat',D.info.syifKerja||'')}${field('i_sm','Waktu bertugas Sabtu - Ahad',D.info.syifMinggu||'')}${field('i_pin','PIN panel (tukar)',D.info.pin)}${field('l_aduan','Pautan borang aduan kerosakan',D.pautan.aduan,'url')}${field('l_keluar','Pautan borang keluar asrama',D.pautan.keluar,'url')}${field('l_mb','Pautan borang maklum balas',D.pautan.maklumbalas,'url')}${field('l_kl','Pautan borang e-Klinik',D.pautan.klinik||'','url')}${field('l_pa','Pautan borang pulang bermalam awal',D.pautan.pulangAwal||'','text')}</div>
+AB.umum=()=>`<div class="two">${field('i_sesi','Sesi',D.info.sesi||'')}${field('i_os','OneSignal App ID (notifikasi)',D.info.onesignalAppId||'')}${field('i_sk','Waktu bertugas Isnin - Jumaat',D.info.syifKerja||'')}${field('i_sm','Waktu bertugas Sabtu - Ahad',D.info.syifMinggu||'')}${field('i_pin','PIN panel (tukar)',D.info.pin)}${field('l_aduan','Pautan borang aduan kerosakan',D.pautan.aduan,'url')}${field('l_keluar','Pautan borang keluar asrama',D.pautan.keluar,'url')}${field('l_mb','Pautan borang maklum balas',D.pautan.maklumbalas,'url')}${field('l_kl','Pautan borang e-Klinik',D.pautan.klinik||'','url')}${field('l_pa','Pautan borang pulang bermalam awal',D.pautan.pulangAwal||'','text')}</div>
  <label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="i_contoh" ${D.info.contoh?'checked':''}> Papar nota "data contoh"</label><button class="btn pri" id="s_umum">Simpan</button>`;
 AB.ann=()=>`<form id="af"><input type="hidden" id="a_id"><div class="two">${field('a_tajuk','Tajuk','')}<div class="fld"><label for="a_tahap">Tahap</label><select id="a_tahap"><option value="info">Makluman</option><option value="amaran">Amaran</option><option value="penting">Penting (popup kepada pelajar)</option></select></div>${field('a_tarikh','Tarikh',ymd(today()),'date')}${field('a_tamat','Tamat paparan',ymd(new Date(Date.now()+7*864e5)),'date')}</div>
  <div class="fld"><label for="a_isi">Isi pengumuman</label><textarea id="a_isi"></textarea></div><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="a_pin"> Sematkan di atas</label><button class="btn pri" type="submit">Simpan pengumuman</button> <button class="btn" type="reset">Kosongkan</button></form>
@@ -1656,9 +1674,12 @@ const exportJson=()=>JSON.stringify(D,null,1);
 /* ---------- Router ---------- */
 function render(){let r=location.hash.slice(1)||'utama';if(!V[r])r='utama';
  const cur=r==='pengumuman'?'utama':['aduan','kecemasan','harian','faq','admin','klinik','pulang'].includes(r)?'lagi':r;
- $('#tabs').innerHTML=NAV.map(([h,l])=>`<a href="#${h}" class="${h===cur?'on':''}">${l}</a>`).join('');
- $('#bnav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${h===cur?'on':''}">${svg(i)}${l}</a>`).join('');
+ if(r==='jadual')markJad();
+ const Bn=baru(),dotOn=h=>(h==='jadual'&&Bn.jad.length)||(h==='utama'&&Bn.ann.length&&r!=='utama');
+ $('#tabs').innerHTML=NAV.map(([h,l])=>`<a href="#${h}" class="${h===cur?'on':''}">${l}${dotOn(h)?'<span class="dot" aria-label="baharu"></span>':''}</a>`).join('');
+ $('#bnav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${h===cur?'on':''}">${svg(i)}${l}${dotOn(h)?'<span class="dot" aria-label="baharu"></span>':''}</a>`).join('');
  $('#app').innerHTML=V[r]();
+ if(r==='utama'||r==='pengumuman')markAnn();
  if(r==='felo'){$('#fl').innerHTML=feloList('');$('#q').oninput=e=>$('#fl').innerHTML=feloList(e.target.value)}
  if(r==='peraturan'){const ib=$('#info');if(ib)ib.onclick=()=>{$('#mbody').innerHTML=`<img src="${esc(D.infografik)}" alt="Infografik barang yang dibenarkan dan dilarang dibawa ke asrama" style="width:100%;border-radius:10px;display:block;margin-bottom:12px"><div style="text-align:center"><button class="btn pri" id="mok">Tutup</button></div>`;const m=$('#modal');m.classList.add('open');m.querySelector('.card').style.maxWidth='760px';const c=()=>{m.classList.remove('open');m.querySelector('.card').style.maxWidth=''};$('#mok').onclick=c;m.onclick=e=>{if(e.target===m)c()}};$('#pl').innerHTML=ruleList('');$('#pq').oninput=e=>$('#pl').innerHTML=ruleList(e.target.value)}
  if(r==='jadual'){document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{calV=b.dataset.v;store.set('paparanJadual',calV);render()});setTimeout(()=>{const h=document.getElementById('hariini');if(h&&calV==='senarai')h.scrollIntoView({block:'center'})},50);$('#bm').onchange=e=>{calM=e.target.value;$('#sesi').textContent=(D.sesiBulan||{})[calM]||D.info.sesi||'';$('#calbox').innerHTML=calHtml(calM,$('#hl').value)};$('#hl').onchange=e=>{store.set('feloSaya',e.target.value);$('#calbox').innerHTML=calHtml(calM,e.target.value)}}
@@ -1671,7 +1692,7 @@ function bindAdmin(){
  $('#dl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportJson()],{type:'application/json'}));a.download='data.json';document.body.appendChild(a);a.click();a.remove();toast('Fail data.json dimuat turun')}catch(e){toast('Muat turun disekat, guna Salin JSON')}};
  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(exportJson());toast('JSON disalin')}catch(e){toast('Tidak dapat menyalin')}};
  const ab=$('#ab');
- if(atab==='umum')$('#s_umum').onclick=()=>{D.info.sesi=$('#i_sesi').value;D.info.syifKerja=$('#i_sk').value;D.info.syifMinggu=$('#i_sm').value;D.info.pin=$('#i_pin').value||D.info.pin;D.pautan.aduan=$('#l_aduan').value.trim();D.pautan.keluar=$('#l_keluar').value.trim();D.pautan.maklumbalas=$('#l_mb').value.trim();D.pautan.klinik=$('#l_kl').value.trim();D.pautan.pulangAwal=$('#l_pa').value.trim();D.info.contoh=$('#i_contoh').checked;dirty();toast('Disimpan')};
+ if(atab==='umum')$('#s_umum').onclick=()=>{D.info.sesi=$('#i_sesi').value;D.info.onesignalAppId=$('#i_os').value.trim();D.info.syifKerja=$('#i_sk').value;D.info.syifMinggu=$('#i_sm').value;D.info.pin=$('#i_pin').value||D.info.pin;D.pautan.aduan=$('#l_aduan').value.trim();D.pautan.keluar=$('#l_keluar').value.trim();D.pautan.maklumbalas=$('#l_mb').value.trim();D.pautan.klinik=$('#l_kl').value.trim();D.pautan.pulangAwal=$('#l_pa').value.trim();D.info.contoh=$('#i_contoh').checked;dirty();toast('Disimpan')};
  if(atab==='ann'){const fill=a=>{$('#a_id').value=a.id;$('#a_tajuk').value=a.tajuk;$('#a_tahap').value=a.tahap;$('#a_tarikh').value=a.tarikh;$('#a_tamat').value=a.tamat;$('#a_isi').value=a.isi;$('#a_pin').checked=!!a.pin;$('#a_tajuk').focus()};
   $('#af').onsubmit=e=>{e.preventDefault();const t=$('#a_tajuk').value.trim();if(!t){toast('Tajuk diperlukan');return}const o={id:$('#a_id').value||'p'+Date.now(),tajuk:t,tahap:$('#a_tahap').value,tarikh:$('#a_tarikh').value,tamat:$('#a_tamat').value,isi:$('#a_isi').value.trim(),pin:$('#a_pin').checked};const i=D.pengumuman.findIndex(a=>a.id===o.id);if(i>=0)D.pengumuman[i]=o;else D.pengumuman.unshift(o);dirty();render();toast('Pengumuman disimpan')};
   ab.querySelectorAll('[data-ae]').forEach(b=>b.onclick=()=>fill(D.pengumuman.find(a=>a.id===b.dataset.ae)));
@@ -1689,6 +1710,17 @@ function bindAdmin(){
  if(atab==='lan')$('#x_save').onclick=()=>{try{const n={};['peraturan','harian','kecemasan','faq','blok'].forEach(k=>n[k]=JSON.parse($('#x_'+k).value));Object.assign(D,n);dirty();toast('JSON disimpan')}catch(e){toast('Ralat format JSON: '+e.message.slice(0,60))}};
 }
 function renameId(o,n){Object.values(D.jadual).forEach(m=>m.forEach(e=>e.felo=e.felo.map(x=>x===o?n:x)));D.blok.forEach(b=>b.aras.forEach(a=>a.felo=a.felo.map(x=>x===o?n:x)))}
+let OS=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function pushInit(){const id=D.info.onesignalAppId;if(!id||!('serviceWorker' in navigator))return;const base=location.pathname.replace(/[^/]*$/,'');
+ window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async o=>{try{await o.init({appId:id,serviceWorkerPath:base.slice(1)+'onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:base+'onesignal/'},notifyButton:{enable:false}});OS=o;o.Notifications.addEventListener('permissionChange',()=>render());render()}catch(e){console.warn('OneSignal',e)}});
+ const s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;document.head.appendChild(s)}
+const pushCard=()=>{if(!D.info.onesignalAppId)return '';
+ if(isIOS&&!standalone)return `<section class="card notif"><h3>Terima notifikasi jadual baharu</h3><p class="mute">Di iPhone, pasang aplikasi ke skrin utama dahulu: Safari → butang Kongsi → <b>Add to Home Screen</b>. Kemudian buka aplikasi dari ikon itu dan tekan butang notifikasi di sini.</p></section>`;
+ if(!OS)return '';
+ const on=OS.Notifications.permission&&OS.User.PushSubscription.optedIn;
+ return on?`<section class="card notif on"><h3>🔔 Notifikasi aktif</h3><p class="mute">Anda akan menerima notifikasi apabila jadual atau pengumuman baharu dikeluarkan.</p></section>`:`<section class="card notif"><h3>Terima notifikasi jadual baharu</h3><p class="mute">Dapatkan makluman terus ke telefon apabila jadual felo atau pengumuman penting dikeluarkan.</p><button class="btn pri" id="pushOn">Hidupkan notifikasi</button></section>`};
+document.addEventListener('click',async e=>{if(e.target.id!=='pushOn'||!OS)return;try{await OS.Notifications.requestPermission();if(OS.Notifications.permission)await OS.User.PushSubscription.optIn();render();toast(OS.Notifications.permission?'Notifikasi dihidupkan':'Notifikasi tidak dibenarkan')}catch(err){toast('Tidak dapat menghidupkan notifikasi')}});
 function popup(){if(location.hash==='#admin')return;const t=ymd(today());const p=D.pengumuman.find(a=>a.tahap==='penting'&&(!a.tamat||a.tamat>=t));if(!p||store.get('lihat_'+p.id))return;
  $('#mbody').innerHTML=`<span class="chip penting">Pengumuman penting</span><h2 id="mt" style="font-size:24px;margin:10px 0 8px">${esc(p.tajuk)}</h2><p>${esc(p.isi)}</p><p class="mute">${fmt(p.tarikh)}</p><button class="btn pri" id="mok">Saya faham</button>`;
  $('#modal').classList.add('open');const c=()=>{store.set('lihat_'+p.id,'1');$('#modal').classList.remove('open')};$('#mok').onclick=c;$('#mok').focus();$('#modal').onclick=e=>{if(e.target.id==='modal')c()};document.addEventListener('keydown',e=>{if(e.key==='Escape')c()},{once:true})}
@@ -1699,7 +1731,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(
  m.classList.add('open');c.scrollTop=0;const x=()=>{m.classList.remove('open');c.style.maxWidth=''};$('#mok').onclick=x;m.onclick=ev=>{if(ev.target===m)x()}});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
-fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.felo&&!adm){D=j;render()}}).catch(()=>{}).finally(popup);
+const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.felo&&!adm)D=j}).catch(()=>{}).finally(()=>{initSeen();render();popup();pushInit()});
 }
 </script>
 </body>
