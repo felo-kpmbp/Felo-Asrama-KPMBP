@@ -985,7 +985,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  },
  "peraturan": [
   {
-   "kategori": "35. Tanggungjawab siswa di asrama",
+   "kategori": "Tanggungjawab siswa di asrama",
    "label": true,
    "item": [
     "(a) Seseorang siswa hendaklah mematikan suis peralatan elektrik dan menutup pili air sebelum meninggalkan bilik di asrama;",
@@ -1000,13 +1000,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     "(j) tiada seseorang siswa boleh menggantung atau menyidai pakaian di koridor atau di tempat awam atau mana-mana dalam kawasan asrama kecuali di tempat yang ditentukan oleh pihak Kolej;",
     "(k) tiada seseorang siswa boleh memakai pakaian yang tidak sopan, menjolok mata, ketat, nipis dan/atau tidak menutup aurat ketika berada di kawasan asrama dan kampus;",
     "(l) tiada seseorang siswa boleh memiliki atau di bawah jagaannya atau kawalannya apa-apa jenis binatang di dalam biliknya atau kawasan asrama."
-   ]
-  },
-  {
-   "kategori": "34. Bermalam di luar asrama",
-   "label": true,
-   "item": [
-    "Seseorang siswa yang menetap dalam asrama yang ingin bermalam di luar asrama mestilah mengisi borang kebenaran bermalam dan mendapatkan kebenaran bertulis daripada Pegawai Mengawal Pusat atau Timbalan Pengarah atau orang yang diberi kuasa."
    ]
   }
  ],
@@ -1248,7 +1241,6 @@ V.klinik=()=>{const k=D.klinik||{};return `<section class="card"><div class="ttl
 V.pulang=()=>`<section class="card"><div class="ttl"><h2>Borang pulang bermalam awal</h2></div>
  <p style="margin-top:0">Untuk pelajar yang perlu pulang bermalam lebih awal daripada jadual biasa.</p>
  <div class="acts" style="margin-bottom:6px">${link(D.pautan.pulangAwal,'Buka borang (PDF)')}</div>
- <p class="note" style="margin-top:0">Rujuk Peraturan 34 (Bermalam di luar asrama) di menu <a href="#peraturan">Peraturan</a>.</p>
  <h3 style="font-size:18px;margin:18px 0 6px">Cara memohon</h3>
  <ol><li>Muat turun dan cetak borang.</li><li>Isi semua maklumat: nama, no. ID pelajar, nama mentor, no. bilik, no. telefon pelajar dan ibu bapa/penjaga, tarikh keluar dan masuk kolej, serta sebab pulang awal.</li><li>Jika alasan ialah tiada kelas, dapatkan tandatangan pensyarah berkenaan (ruang untuk 4 pensyarah).</li><li>Dapatkan tandatangan dan nama TPHEP, Ketua Felo atau felo.</li><li><b>Serahkan borang kepada pengawal keselamatan semasa scan keluar pulang bermalam.</b></li></ol></section>`;
 V.harian=()=>`<section class="card"><div class="ttl"><h2>Jadual harian asrama</h2><span class="mute">Hari kuliah</span></div><div class="list">${D.harian.map(h=>`<div class="row"><time>${esc(h.masa)}</time><div>${esc(h.aktiviti)}</div></div>`).join('')}</div>${contoh()}</section>`;
