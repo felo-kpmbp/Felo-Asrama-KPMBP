@@ -78,6 +78,23 @@ main{max-width:1100px;margin:-44px auto 0;padding:0 max(4vw,16px)}
 .ann .isi p{margin:4px 0}.ann .isi ul{margin:6px 0;padding-left:20px}.ann .isi li{margin:3px 0}
 h3.grp{font-size:15px;color:var(--mute);margin:18px 0 8px;font-weight:700}
 .chip.tamat{background:var(--line);color:var(--mute)}
+#pilih{position:fixed;inset:0;z-index:80;background:#1f3a68;overflow-y:auto;display:grid;place-items:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+#pilih[hidden]{display:none}
+#pilih::after{content:"";position:fixed;left:0;right:0;bottom:0;height:6px;background:#c62832}
+.pk{width:100%;max-width:440px;text-align:center;color:#fff}
+.pl{height:116px;width:auto;background:#fff;border-radius:22px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.pk h1{font-size:clamp(24px,6vw,30px);line-height:1.15;margin:18px 0 6px;color:#fff}
+.ps{margin:0;opacity:.8;font-size:14px}.pq{margin:26px 0 12px;font-weight:700;font-size:15px;opacity:.95}
+.pc{display:grid;gap:12px}
+.po{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;width:100%;padding:18px;border-radius:18px;border:0;background:#fff;color:#141a26;font:inherit;cursor:pointer;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.18);transition:transform .15s}
+.po:hover{transform:translateY(-2px)}.po:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pi{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}.pi svg{width:28px;height:28px}
+.pel .pi{background:#e9f0fa;color:#1f3a68}.fel .pi{background:#fdeeee;color:#c62832}
+.pt b{display:block;font-size:19px;line-height:1.2}.pt small{display:block;color:#5a6475;font-size:14px;line-height:1.35;margin-top:3px}
+.pa{font-size:30px;color:#9aa4b5;line-height:1}
+.fel{box-shadow:inset 0 0 0 2px #c62832,0 8px 22px rgba(0,0,0,.18)}
+.pf{margin-top:24px;font-size:12px;opacity:.7}
+@media(prefers-reduced-motion:reduce){.po{transition:none}}
 .chip.baru{background:var(--teal);color:#fff}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-left:4px;vertical-align:top}
 .bnav a{position:relative}.bnav .dot{position:absolute;top:8px;left:calc(50% + 8px);margin:0;width:10px;height:10px;box-shadow:0 0 0 2px var(--card)}
@@ -150,6 +167,19 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  <nav class="tabs" id="tabs"></nav>
 </div></header>
 <main id="app"></main>
+<section id="pilih" hidden aria-labelledby="pilihT">
+ <div class="pk">
+  <img class="pl" src="foto/logo.png" alt="Logo Felo KPMBP" onerror="this.style.display='none'">
+  <h1 id="pilihT">Selamat datang ke<br>Felo Asrama KPMBP</h1>
+  <p class="ps">Kolej Profesional MARA Bandar Penawar</p>
+  <p class="pq">Sila pilih jenis pengguna</p>
+  <div class="pc">
+   <button type="button" class="po pel" id="pPel"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span><span class="pt"><b>Pelajar &amp; Staf</b><small>Felo bertugas, jadual, peraturan, aduan dan klinik</small></span><span class="pa" aria-hidden="true">›</span></button>
+   <a class="po fel" id="pFelo" href="felo/"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="pt"><b>Felo</b><small>Akses khas felo. Kata laluan diperlukan.</small></span><span class="pa" aria-hidden="true">›</span></a>
+  </div>
+  <p class="pf">Unit Felo &amp; Unit Asrama KPMBP</p>
+ </div>
+</section>
 <nav class="bnav" id="bnav"></nav>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card" id="mbody"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -1670,7 +1700,7 @@ V.pulang=()=>`<section class="card"><div class="ttl"><h2>Borang pulang bermalam 
  <p class="note">Dilarang menggunakan waktu pulang bermalam sebagai waktu outing. Jika ada program kolej, pelajar tidak dibenarkan pulang bermalam.</p></section>`;
 V.harian=()=>`<section class="card"><div class="ttl"><h2>Jadual harian asrama</h2><span class="mute">Hari kuliah</span></div><div class="list">${D.harian.map(h=>`<div class="row"><time>${esc(h.masa)}</time><div>${esc(h.aktiviti)}</div></div>`).join('')}</div>${contoh()}</section>`;
 V.faq=()=>`<section class="card"><div class="ttl"><h2>Soalan lazim</h2></div>${D.faq.map(f=>`<details><summary>${esc(f.s)}</summary><p style="margin-top:0">${esc(f.j)}</p></details>`).join('')}</section>`;
-V.lagi=()=>`<section class="card"><div class="ttl"><h2>Menu lain</h2></div><div class="quick">${[['aduan','Aduan kerosakan','tool'],['klinik','Urusan klinik','plus'],['kecemasan','Nombor kecemasan','phone'],['pulang','Borang pulang bermalam awal','door'],['faq','Soalan lazim','help'],['admin','Kemas kini (Felo)','door']].map(([h,l,i])=>`<a href="#${h}">${svg(i)}${l}</a>`).join('')}</div>
+V.lagi=()=>`<section class="card"><div class="ttl"><h2>Menu lain</h2><a class="btn sm" href="#pilih">Tukar pengguna</a></div><div class="quick">${[['aduan','Aduan kerosakan','tool'],['klinik','Urusan klinik','plus'],['kecemasan','Nombor kecemasan','phone'],['pulang','Borang pulang bermalam awal','door'],['faq','Soalan lazim','help'],['admin','Kemas kini (Felo)','door']].map(([h,l,i])=>`<a href="#${h}">${svg(i)}${l}</a>`).join('')}</div>
  <p class="note">Kemas kini terakhir: ${fmt(D.info.kemaskini)}</p></section>`;
 
 /* ---------- Admin ---------- */
@@ -1700,7 +1730,7 @@ const autoFill=k=>{/* duty dan standby berselang lelaki/perempuan */const [y,m]=
 const exportJson=()=>JSON.stringify(D,null,1);
 
 /* ---------- Router ---------- */
-function render(){let r=location.hash.slice(1)||'utama';if(!V[r])r='utama';
+function render(){let r=location.hash.slice(1)||'utama';if(r==='pilih'){bukaPilih();r='utama'}if(!V[r])r='utama';
  const cur=['aduan','kecemasan','harian','faq','admin','klinik','pulang'].includes(r)?'lagi':r;
  if(r==='jadual')markJad();
  const Bn=baru(),dotOn=h=>(h==='jadual'&&Bn.jad.length)||(h==='pengumuman'&&Bn.ann.length&&r!=='pengumuman'&&r!=='utama');
@@ -1749,7 +1779,7 @@ const pushCard=()=>{if(!D.info.onesignalAppId)return '';
  const on=OS.Notifications.permission&&OS.User.PushSubscription.optedIn;
  return on?`<section class="card notif on"><h3>🔔 Notifikasi aktif</h3><p class="mute">Anda akan menerima notifikasi apabila jadual atau pengumuman baharu dikeluarkan.</p></section>`:`<section class="card notif"><h3>Terima notifikasi jadual baharu</h3><p class="mute">Dapatkan makluman terus ke telefon apabila jadual felo atau pengumuman penting dikeluarkan.</p><button class="btn pri" id="pushOn">Hidupkan notifikasi</button></section>`};
 document.addEventListener('click',async e=>{if(e.target.id!=='pushOn'||!OS)return;try{await OS.Notifications.requestPermission();if(OS.Notifications.permission)await OS.User.PushSubscription.optIn();render();toast(OS.Notifications.permission?'Notifikasi dihidupkan':'Notifikasi tidak dibenarkan')}catch(err){toast('Tidak dapat menghidupkan notifikasi')}});
-function popup(){if(location.hash==='#admin')return;const t=ymd(today());const p=D.pengumuman.find(a=>a.tahap==='penting'&&(!a.tamat||a.tamat>=t));if(!p||store.get('lihat_'+p.id))return;
+function popup(){if(location.hash==='#admin'||!$('#pilih').hidden)return;const t=ymd(today());const p=D.pengumuman.find(a=>a.tahap==='penting'&&(!a.tamat||a.tamat>=t));if(!p||store.get('lihat_'+p.id))return;
  $('#mbody').innerHTML=`<span class="chip penting">Pengumuman penting</span><h2 id="mt" style="font-size:24px;margin:10px 0 8px">${esc(p.tajuk)}</h2><p>${esc(p.isi)}</p><p class="mute">${fmt(p.tarikh)}</p><button class="btn pri" id="mok">Saya faham</button>`;
  $('#modal').classList.add('open');const c=()=>{store.set('lihat_'+p.id,'1');$('#modal').classList.remove('open')};$('#mok').onclick=c;$('#mok').focus();$('#modal').onclick=e=>{if(e.target.id==='modal')c()};document.addEventListener('keydown',e=>{if(e.key==='Escape')c()},{once:true})}
 document.addEventListener('click',e=>{const p=e.target.closest('#calbox button.pill[data-fid]');if(!p)return;const f=F(p.dataset.fid);if(!f)return;
@@ -1763,9 +1793,15 @@ document.addEventListener('click',e=>{const i=e.target.closest('.av img');if(!i)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;const k=b.dataset.doc,pg=k==='peraturan'?D.halPeraturan:D.halPulangAwal,tt=k==='peraturan'?'Peraturan Asrama dan Kawasan Kolej':'Borang Permohonan Pulang Bermalam Awal';
  const m=$('#modal'),c=m.querySelector('.card');c.style.maxWidth='860px';$('#mbody').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-26px;background:var(--card);padding:6px 0 10px;z-index:1"><h2 id="mt" style="font-size:18px">${esc(tt)}</h2><button class="btn pri sm" id="mok">Tutup</button></div>${pg.map((p,i)=>`<img src="${esc(p)}" alt="Halaman ${i+1}" loading="lazy" style="width:100%;display:block;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#fff;aspect-ratio:910/1287">`).join('')}`;
  m.classList.add('open');c.scrollTop=0;const x=()=>{m.classList.remove('open');c.style.maxWidth=''};$('#mok').onclick=x;m.onclick=ev=>{if(ev.target===m)x()}});
+function bukaPilih(){store.set('peranan','');$('#pilih').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#pPel').focus(),50)}
+function tutupPilih(){$('#pilih').hidden=true;document.body.style.overflow='';if(location.hash==='#pilih')history.replaceState(null,'',location.pathname+location.search+'#utama')}
+$('#pPel').onclick=()=>{store.set('peranan','pelajar');tutupPilih();render();popup()};
+$('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){}};
+{const per=store.get('peranan');let lihat=false;try{lihat=sessionStorage.getItem('lihatPelajar')==='1'}catch(e){}
+ if(location.hash!=='#pilih'){if(per==='felo'&&!lihat)location.replace('felo/');else if(!per)bukaPilih()}}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
-const APPV='2026-12-01d';
+const APPV='2026-12-01e';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
