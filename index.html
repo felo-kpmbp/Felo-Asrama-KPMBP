@@ -161,7 +161,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   "sesi": "Sesi 3 2026/2027",
   "syifKerja": "5.00 petang - 7.59 pagi",
   "syifMinggu": "24 jam",
-  "onesignalAppId": "461bd678-c11b-4890-b23e-039c8216a395"
+  "onesignalAppId": "461bd678-c11b-4890-b23e-039c8216a395",
+  "appVersion": "2026-12-01b"
  },
  "pengumuman": [
   {
@@ -1744,8 +1745,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(
  m.classList.add('open');c.scrollTop=0;const x=()=>{m.classList.remove('open');c.style.maxWidth=''};$('#mok').onclick=x;m.onclick=ev=>{if(ev.target===m)x()}});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
+const APPV='2026-12-01b';
+const versiCek=j=>{const v=j&&j.info&&j.info.appVersion;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
-fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.felo&&!adm)D=j}).catch(()=>{}).finally(()=>{initSeen();render();popup();pushInit()});
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(versiCek(j))throw 'reload';if(j&&j.felo&&!adm)D=j}).catch(()=>{}).finally(()=>{initSeen();render();popup();pushInit()});
 }
 </script>
 </body>
