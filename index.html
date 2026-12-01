@@ -95,6 +95,7 @@ h3.grp{font-size:15px;color:var(--mute);margin:18px 0 8px;font-weight:700}
 .fel{box-shadow:inset 0 0 0 2px #c62832,0 8px 22px rgba(0,0,0,.18)}
 .pf{margin-top:24px;font-size:12px;opacity:.7}
 @media(prefers-reduced-motion:reduce){.po{transition:none}}
+.siapa{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 16px;margin-bottom:12px}.siapa b{color:var(--ink)}.btn.tk{border-color:var(--red2);color:var(--red2)}
 .chip.baru{background:var(--teal);color:#fff}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-left:4px;vertical-align:top}
 .bnav a{position:relative}.bnav .dot{position:absolute;top:8px;left:calc(50% + 8px);margin:0;width:10px;height:10px;box-shadow:0 0 0 2px var(--card)}
@@ -1623,7 +1624,7 @@ V.utama=()=>{
  const B=baru();annNew=B.ann;
  const d=today(),t=dutyOn(d),tm=new Date(d);tm.setDate(d.getDate()+1);const t2=dutyOn(tm);
  const ann=activeAnn(),pen=ann.find(a=>a.tahap==='penting');
- return `${B.jad.length?`<a class="newbar" href="#jadual">${svg('cal').replace('<svg','<svg style="width:22px;height:22px;flex:none"')}<span><b>Baharu:</b> ${B.jad.map(x=>`Jadual ${blnNm(x.k)} ${x.ubah?'dikemas kini':'dikeluarkan'}`).join(', ')}. Tekan untuk lihat.</span></a>`:''}${pen?`<a class="alertbar" href="#pengumuman">${svg('bell').replace('<svg','<svg style="width:22px;height:22px;flex:none"')}<span>${esc(pen.tajuk)}</span></a>`:''}
+ return `<div class="siapa"><span class="mute">Paparan: <b>Pelajar &amp; Staf</b></span><a class="btn sm tk" href="#pilih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><path d="M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13"/></svg>Tukar pengguna</a></div>${B.jad.length?`<a class="newbar" href="#jadual">${svg('cal').replace('<svg','<svg style="width:22px;height:22px;flex:none"')}<span><b>Baharu:</b> ${B.jad.map(x=>`Jadual ${blnNm(x.k)} ${x.ubah?'dikemas kini':'dikeluarkan'}`).join(', ')}. Tekan untuk lihat.</span></a>`:''}${pen?`<a class="alertbar" href="#pengumuman">${svg('bell').replace('<svg','<svg style="width:22px;height:22px;flex:none"')}<span>${esc(pen.tajuk)}</span></a>`:''}
  <section class="card"><div class="duty">
   <div class="tag"><div class="when">${HARI[d.getDay()]}, ${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}</div><h3>Felo bertugas hari ini</h3><p class="mute" style="margin:6px 0 10px">Waktu bertugas ${esc(syif(d))}</p>${t&&t.catatan?`<p><span class="chip amaran">${esc(t.catatan)}</span></p>`:''}
    ${ppl(t).length?t.felo.map((id,i)=>id?personRow(F(id),'',ROLE[i]):'').join(''):'<p>Jadual untuk hari ini belum dikeluarkan. Rujuk felo aras atau hubungi Unit Asrama.</p>'+(D.unit||[]).map(u=>`<div class="person">${avatar({nama:u.nama.replace(/^(Pn|En|Cik)\.?\s*/,''),foto:u.foto})}<div><b>${esc(u.nama)}</b><span class="mute">Unit Asrama</span>${contact(u.telefon)}</div></div>`).join('')}</div>
@@ -1801,7 +1802,7 @@ $('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){
  if(location.hash!=='#pilih'){if(per==='felo'&&!lihat)location.replace('felo/');else if(!per)bukaPilih()}}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
-const APPV='2026-12-01f';
+const APPV='2026-12-01g';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
