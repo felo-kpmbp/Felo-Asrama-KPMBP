@@ -76,6 +76,8 @@ main{max-width:1100px;margin:-44px auto 0;padding:0 max(4vw,16px)}
 .newbar{display:flex;gap:10px;align-items:center;background:light-dark(#e6f4f2,#123330);color:light-dark(#00534e,#8fe3da);border:1px solid light-dark(#b9e3de,#1f5a55);box-shadow:inset 4px 0 0 var(--teal);border-radius:14px;padding:12px 16px;margin-bottom:12px;text-decoration:none}
 .notif h3{font-size:18px;margin:0 0 4px}.notif p{margin:0 0 10px}.notif.on{border-color:var(--teal)}
 .ann .isi p{margin:4px 0}.ann .isi ul{margin:6px 0;padding-left:20px}.ann .isi li{margin:3px 0}
+h3.grp{font-size:15px;color:var(--mute);margin:18px 0 8px;font-weight:700}
+.chip.tamat{background:var(--line);color:var(--mute)}
 .chip.baru{background:var(--teal);color:#fff}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-left:4px;vertical-align:top}
 .bnav a{position:relative}.bnav .dot{position:absolute;top:8px;left:calc(50% + 8px);margin:0;width:10px;height:10px;box-shadow:0 0 0 2px var(--card)}
@@ -121,8 +123,8 @@ summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
 details ol,details ul{margin:0 0 12px;padding-left:22px}details ol.lbl{list-style:none;padding-left:0}details ol.lbl li{padding-left:2.2em;text-indent:-2.2em;margin:8px 0}details li{margin:4px 0}
 mark{background:var(--amtint);color:inherit}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
-.bnav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:none;grid-template-columns:repeat(6,minmax(0,1fr));z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px;font-size:11px;font-weight:600;text-decoration:none;color:var(--mute);min-height:58px}
+.bnav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:none;grid-template-columns:repeat(7,minmax(0,1fr));z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:10.5px;font-weight:600;text-decoration:none;color:var(--mute);min-height:58px}
 .bnav a.on{color:var(--red2)}.bnav svg{width:24px;height:24px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:50;padding:16px}
 .modal.open{display:grid}
@@ -157,12 +159,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   "asrama": "Asrama Pelajar KPMBP",
   "kemaskini": "2026-12-01",
   "contoh": false,
-  "pin": "1234",
+  "pin": "tiada-akses-tanpa-data-json",
   "sesi": "Sesi 3 2026/2027",
   "syifKerja": "5.00 petang - 7.59 pagi",
   "syifMinggu": "24 jam",
-  "onesignalAppId": "461bd678-c11b-4890-b23e-039c8216a395",
-  "appVersion": "2026-12-01b"
+  "onesignalAppId": "461bd678-c11b-4890-b23e-039c8216a395"
  },
  "pengumuman": [
   {
@@ -1546,7 +1547,7 @@ const ic={
  plus:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
-const NAV=[['utama','Utama','home'],['felo','Felo','users'],['aras','Aras','bld'],['jadual','Jadual','cal'],['peraturan','Peraturan','book'],['lagi','Lagi','more']];
+const NAV=[['utama','Utama','home'],['pengumuman','Pengumuman','bell','Notis'],['felo','Felo','users'],['aras','Aras','bld'],['jadual','Jadual','cal'],['peraturan','Peraturan','book'],['lagi','Lagi','more']];
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const fmt=s=>{const d=new Date(s+'T00:00');return isNaN(d)?s:`${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}`};
@@ -1601,8 +1602,20 @@ V.utama=()=>{
    </div></div>
  </div></section>
  ${pushCard()}
- <section class="card" id="pengumuman"><div class="ttl"><h2>Pengumuman</h2><span class="mute">${ann.length} aktif</span></div>${ann.length?ann.map(annHtml).join(''):'<p class="mute">Tiada pengumuman buat masa ini.</p>'}</section>${contoh()}`};
-V.pengumuman=V.utama;
+ <section class="card"><div class="ttl"><h2>Pengumuman terkini</h2><span class="mute">${ann.length} aktif</span></div>${ann.length?ann.slice(0,5).map(annHtml).join(''):'<p class="mute">Tiada pengumuman buat masa ini.</p>'}<div class="acts" style="margin-top:4px"><a class="btn" href="#pengumuman">${svg('bell').replace('<svg','<svg style="width:18px;height:18px"')}Lihat semua pengumuman (${D.pengumuman.length})</a></div></section>`};
+let annF='semua';
+V.pengumuman=()=>{annNew=baru().ann;return `<section class="card"><div class="ttl"><h2>Semua pengumuman</h2><span class="mute">${D.pengumuman.length} pengumuman</span></div>
+ <input type="search" id="aq" placeholder="Cari pengumuman" aria-label="Cari pengumuman">
+ <div class="acts" role="group" aria-label="Tapis" style="margin:10px 0 4px">${[['semua','Semua'],['aktif','Aktif'],['arkib','Arkib (tamat)']].map(([k,l])=>`<button class="btn sm ${annF===k?'pri':''}" data-af="${k}">${l}</button>`).join('')}</div>
+ <div id="al"></div></section>`};
+const annList=q=>{q=(q||'').trim().toLowerCase();const td=ymd(today());
+ let a=[...D.pengumuman].sort((x,y)=>y.tarikh.localeCompare(x.tarikh)||(y.pin-x.pin));
+ if(annF==='aktif')a=a.filter(x=>!x.tamat||x.tamat>=td);if(annF==='arkib')a=a.filter(x=>x.tamat&&x.tamat<td);
+ if(q)a=a.filter(x=>(x.tajuk+' '+x.isi).toLowerCase().includes(q));
+ if(!a.length)return '<p class="mute">Tiada pengumuman sepadan.</p>';
+ let h='',cur='';for(const x of a){const [y,m]=x.tarikh.split('-');const g=`${BLN[m-1]} ${y}`;if(g!==cur){cur=g;h+=`<h3 class="grp">${g}</h3>`}
+  h+=annHtml(x).replace('<span class="mute">',(x.tamat&&x.tamat<td)?'<span class="chip tamat">Tamat</span><span class="mute">':'<span class="mute">')}
+ return h};
 V.felo=()=>{const k=D.felo.filter(f=>/ketua/i.test(f.jawatan)),o=D.felo.filter(f=>!/ketua/i.test(f.jawatan));
  return `<section class="card"><div class="ttl"><h2>Barisan felo asrama</h2><span class="mute">${D.felo.length} orang felo</span></div>
  ${(D.pimpinan||[]).length?`<h3 style="font-size:18px;margin:0 0 10px">Kepimpinan Unit Felo</h3><div class="lead">${D.pimpinan.map(p=>{const f=p.felo?F(p.felo):{nama:p.nama,foto:p.foto,gelaran:''};return `<div class="card">${avatar(f)}<b>${esc(nm(f))}</b><span class="chip ${/ketua felo$/i.test(p.jawatan)?'duty':'info'}">${esc(p.jawatan)}</span>${p.felo&&f?contact(f.telefon):''}</div>`}).join('')}</div>`:''}
@@ -1687,18 +1700,18 @@ const exportJson=()=>JSON.stringify(D,null,1);
 
 /* ---------- Router ---------- */
 function render(){let r=location.hash.slice(1)||'utama';if(!V[r])r='utama';
- const cur=r==='pengumuman'?'utama':['aduan','kecemasan','harian','faq','admin','klinik','pulang'].includes(r)?'lagi':r;
+ const cur=['aduan','kecemasan','harian','faq','admin','klinik','pulang'].includes(r)?'lagi':r;
  if(r==='jadual')markJad();
- const Bn=baru(),dotOn=h=>(h==='jadual'&&Bn.jad.length)||(h==='utama'&&Bn.ann.length&&r!=='utama');
+ const Bn=baru(),dotOn=h=>(h==='jadual'&&Bn.jad.length)||(h==='pengumuman'&&Bn.ann.length&&r!=='pengumuman'&&r!=='utama');
  $('#tabs').innerHTML=NAV.map(([h,l])=>`<a href="#${h}" class="${h===cur?'on':''}">${l}${dotOn(h)?'<span class="dot" aria-label="baharu"></span>':''}</a>`).join('');
- $('#bnav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${h===cur?'on':''}">${svg(i)}${l}${dotOn(h)?'<span class="dot" aria-label="baharu"></span>':''}</a>`).join('');
+ $('#bnav').innerHTML=NAV.map(([h,l,i,s])=>`<a href="#${h}" class="${h===cur?'on':''}">${svg(i)}${s||l}${dotOn(h)?'<span class="dot" aria-label="baharu"></span>':''}</a>`).join('');
  $('#app').innerHTML=V[r]();
  if(r==='utama'||r==='pengumuman')markAnn();
  if(r==='felo'){$('#fl').innerHTML=feloList('');$('#q').oninput=e=>$('#fl').innerHTML=feloList(e.target.value)}
  if(r==='peraturan'){const ib=$('#info');if(ib)ib.onclick=()=>{$('#mbody').innerHTML=`<img src="${esc(D.infografik)}" alt="Infografik barang yang dibenarkan dan dilarang dibawa ke asrama" style="width:100%;border-radius:10px;display:block;margin-bottom:12px"><div style="text-align:center"><button class="btn pri" id="mok">Tutup</button></div>`;const m=$('#modal');m.classList.add('open');m.querySelector('.card').style.maxWidth='760px';const c=()=>{m.classList.remove('open');m.querySelector('.card').style.maxWidth=''};$('#mok').onclick=c;m.onclick=e=>{if(e.target===m)c()}};$('#pl').innerHTML=ruleList('');$('#pq').oninput=e=>$('#pl').innerHTML=ruleList(e.target.value)}
  if(r==='jadual'){document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{calV=b.dataset.v;store.set('paparanJadual',calV);render()});setTimeout(()=>{const h=document.getElementById('hariini');if(h&&calV==='senarai')h.scrollIntoView({block:'center'})},50);$('#bm').onchange=e=>{calM=e.target.value;$('#sesi').textContent=(D.sesiBulan||{})[calM]||D.info.sesi||'';$('#calbox').innerHTML=calHtml(calM,$('#hl').value)};$('#hl').onchange=e=>{store.set('feloSaya',e.target.value);$('#calbox').innerHTML=calHtml(calM,e.target.value)}}
  if(r==='admin')bindAdmin();
- if(r==='pengumuman')setTimeout(()=>document.getElementById('pengumuman')?.scrollIntoView(),0);
+ if(r==='pengumuman'){const al=$('#al'),aq=$('#aq');al.innerHTML=annList('');aq.oninput=()=>al.innerHTML=annList(aq.value);document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{annF=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>x.classList.toggle('pri',x===b));al.innerHTML=annList(aq.value)})}
 }
 function bindAdmin(){
  const lf=$('#lf');if(lf){lf.onsubmit=e=>{e.preventDefault();if($('#pin').value===String(D.info.pin)){adm=true;render()}else toast('PIN tidak tepat')};return}
@@ -1745,10 +1758,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(
  m.classList.add('open');c.scrollTop=0;const x=()=>{m.classList.remove('open');c.style.maxWidth=''};$('#mok').onclick=x;m.onclick=ev=>{if(ev.target===m)x()}});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
-const APPV='2026-12-01b';
-const versiCek=j=>{const v=j&&j.info&&j.info.appVersion;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
+const APPV='2026-12-01c';
+const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
-fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(versiCek(j))throw 'reload';if(j&&j.felo&&!adm)D=j}).catch(()=>{}).finally(()=>{initSeen();render();popup();pushInit()});
+fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.felo&&!adm)D=j}).catch(()=>{}).finally(()=>{initSeen();render();popup();pushInit()});
 }
 </script>
 </body>
