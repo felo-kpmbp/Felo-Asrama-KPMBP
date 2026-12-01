@@ -6,8 +6,8 @@
 <title>Felo Asrama KPMBP</title>
 <meta name="theme-color" content="#1f3a68">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="foto/ikon-192.png">
-<link rel="apple-touch-icon" href="foto/ikon-180.png">
+<link rel="icon" href="foto/ikon-asrama-192.png">
+<link rel="apple-touch-icon" href="foto/ikon-asrama-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Felo KPMBP">
@@ -161,7 +161,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <body>
 <header class="top"><div class="row">
  <div class="brand">
-  <img class="logo" src="foto/logo.png" alt="Logo Felo KPMBP" onerror="this.style.display='none'">
+  <img class="logo" src="foto/logo-asrama.png" alt="Logo Felo KPMBP" onerror="this.style.display='none'">
   <div><b>Felo Asrama KPMBP</b><small id="kolej">Kolej Profesional MARA Bandar Penawar</small></div>
  </div>
  <nav class="tabs" id="tabs"></nav>
@@ -169,7 +169,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <main id="app"></main>
 <section id="pilih" hidden aria-labelledby="pilihT">
  <div class="pk">
-  <img class="pl" src="foto/logo.png" alt="Logo Felo KPMBP" onerror="this.style.display='none'">
+  <img class="pl" src="foto/logo-asrama.png" alt="Logo Felo KPMBP" onerror="this.style.display='none'">
   <h1 id="pilihT">Selamat datang ke<br>Felo Asrama KPMBP</h1>
   <p class="ps">Kolej Profesional MARA Bandar Penawar</p>
   <p class="pq">Sila pilih jenis pengguna</p>
@@ -1801,7 +1801,7 @@ $('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){
  if(location.hash!=='#pilih'){if(per==='felo'&&!lihat)location.replace('felo/');else if(!per)bukaPilih()}}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
-const APPV='2026-12-01e';
+const APPV='2026-12-01f';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
