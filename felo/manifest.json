@@ -1,0 +1,22 @@
+{
+ "name": "Portal Felo KPMBP",
+ "short_name": "Portal Felo",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#1f3a68",
+ "lang": "ms",
+ "icons": [
+  {
+   "src": "../foto/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "../foto/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
