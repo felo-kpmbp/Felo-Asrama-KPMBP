@@ -157,6 +157,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .toast.on{opacity:1}
 @media(max-width:760px){nav.tabs{display:none}.bnav{display:grid}.duty{grid-template-columns:1fr}.cal{gap:3px}.day{min-height:70px;padding:4px 3px;font-size:11px;border-radius:9px}.day .pill{font-size:10px;padding:2px 3px;border-radius:5px;margin-top:3px}.ag .sy{display:none}.day .d{font-size:14px}.cal .h{font-size:11px}.list .row{grid-template-columns:104px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+a.dl{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:3px 12px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:.9em;text-decoration:none;white-space:nowrap;vertical-align:baseline}a.dl:active{opacity:.8}
 </style>
 </head>
 <body>
@@ -1093,7 +1094,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
    "kategori": "Pulang bermalam awal dan pulang lewat",
    "item": [
     "Kebiasaannya pulang bermalam selepas tamat kuliah hari Jumaat. Pulang awal dibenarkan jika pensyarah membatalkan kelas, pensyarah berkursus atau tiada kelas pada hari Jumaat.",
-    "Isi **borang pulang bermalam awal** (dapatkan daripada MPP atau Ketua Aras, atau muat turun di menu Lagi).",
+    "Isi **borang pulang bermalam awal**. [⬇ Muat turun borang](borang/Borang-Pulang-Bermalam-Awal.pdf)",
     "Dapatkan tandatangan pensyarah / Ketua Jabatan / mana-mana pensyarah jabatan yang sama yang boleh mengesahkan, dan tandatangan **mana-mana felo**.",
     "Serahkan surat kepada pengawal semasa imbas kad ID.",
     "Pulang lewat: mesti mempunyai sebab yang kukuh dan memohon kepada **felo bertugas** (boleh terus menelefon felo bertugas). Wajib mendapat maklum balas felo.",
@@ -1677,8 +1678,8 @@ V.peraturan=()=>`<section class="card"><div class="ttl"><h2>Peraturan asrama dan
  ${(D.hadMasa||[]).length?`<details class="hm" open><summary>Had masa penting</summary><div class="list">${D.hadMasa.map(([a,b])=>`<div class="row"><div>${esc(a)}</div><b>${esc(b)}</b></div>`).join('')}</div></details>`:''}
  <div class="acts" style="margin:12px 0">${(D.halPeraturan||[]).length?`<button class="btn tl" data-doc="peraturan">Baca dokumen penuh</button>`:''}${D.infografik?`<button class="btn" id="info">Infografik barang asrama</button>`:''}</div>
  <input type="search" id="pq" placeholder="Cari peraturan, contoh: outing, denda, cerek, kereta" aria-label="Cari peraturan"><div id="pl" style="margin-top:10px"></div>${D.pautan.peraturanPdf?`<p class="note"><a href="${esc(D.pautan.peraturanPdf)}" target="_blank" rel="noopener">Muat turun fail PDF asal</a></p>`:''}${D.sumberPeraturan?`<p class="note">Sumber: ${esc(D.sumberPeraturan)}</p>`:''}</section>`;
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const ruleList=q=>{q=(q||'').trim().toLowerCase();const plain=s=>s.replace(/\*\*/g,'');const hi=s=>{if(!q)return md(s);const p=plain(s),i=p.toLowerCase().indexOf(q);return i<0?esc(p):esc(p.slice(0,i))+'<mark>'+esc(p.slice(i,i+q.length))+'</mark>'+esc(p.slice(i+q.length))};
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https:\/\/|[\w-]+\/)[^)\s]*)\)/g,(m,a,u)=>`<a class="dl" href="${u}" target="_blank" rel="noopener">${a}</a>`);
+const ruleList=q=>{q=(q||'').trim().toLowerCase();const plain=s=>s.replace(/\*\*/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');const hi=s=>{if(!q)return md(s);const p=plain(s),i=p.toLowerCase().indexOf(q);return i<0?esc(p):esc(p.slice(0,i))+'<mark>'+esc(p.slice(i,i+q.length))+'</mark>'+esc(p.slice(i+q.length))};
  const cats=D.peraturan.map(c=>({...c,item:c.item.filter(x=>!q||plain(x).toLowerCase().includes(q)||c.kategori.toLowerCase().includes(q))})).filter(c=>c.item.length);
  return cats.length?(q?`<p class="mute" style="margin:0 0 6px">${cats.reduce((n,c)=>n+c.item.length,0)} padanan</p>`:'')+cats.map(c=>`<details ${q?'open':''}><summary>${esc(c.kategori)} <span class="mute">(${c.item.length})</span></summary>${c.label?'<ol class="lbl">':'<ul>'}${c.item.map(x=>`<li>${hi(x)}</li>`).join('')}${c.label?'</ol>':'</ul>'}</details>`).join(''):'<p class="mute">Tiada peraturan sepadan.</p>'};
 V.aduan=()=>`<section class="card"><div class="ttl"><h2>Aduan kerosakan asrama</h2></div><p>Laporkan kerosakan seperti lampu, kipas, paip, tandas, pintu atau tingkap. Sediakan maklumat ini sebelum mengisi borang:</p>
@@ -1802,7 +1803,7 @@ $('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){
  if(location.hash!=='#pilih'){if(per==='felo'&&!lihat)location.replace('felo/');else if(!per)bukaPilih()}}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
-const APPV='2026-12-01g';
+const APPV='2026-12-02a';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
