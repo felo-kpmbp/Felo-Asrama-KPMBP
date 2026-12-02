@@ -1631,7 +1631,7 @@ V.utama=()=>{
    ${ppl(t).length?t.felo.map((id,i)=>id?personRow(F(id),'',ROLE[i]):'').join(''):'<p>Jadual untuk hari ini belum dikeluarkan. Rujuk felo aras atau hubungi Unit Asrama.</p>'+(D.unit||[]).map(u=>`<div class="person">${avatar({nama:u.nama.replace(/^(Pn|En|Cik)\.?\s*/,''),foto:u.foto})}<div><b>${esc(u.nama)}</b><span class="mute">Unit Asrama</span>${contact(u.telefon)}</div></div>`).join('')}</div>
   <div><h3 style="font-size:18px;margin-bottom:8px">Esok</h3>${ppl(t2).length?t2.felo.map((id,i)=>id?`<p style="margin:4px 0"><span class="mute">${ROLE[i].replace('Felo ','')}:</span> ${esc(nm(F(id)))}</p>`:'').join(''):'<p class="mute">Belum ada jadual.</p>'}
    <div class="quick" style="margin-top:16px">
-    <a href="#aduan">${svg('tool')}Aduan kerosakan</a><a href="#klinik">${svg('plus')}Urusan klinik</a><a href="#kecemasan">${svg('phone')}Kecemasan</a><a href="#jadual">${svg('cal')}Jadual penuh</a>
+    <a href="#aduan">${svg('tool')}Aduan kerosakan</a><a href="#klinik">${svg('plus')}Urusan klinik</a><a href="#kecemasan">${svg('phone')}Kecemasan</a><a href="#pulang">${svg('door')}Borang pulang bermalam awal</a>
    </div></div>
  </div></section>
  ${pushCard()}
@@ -1803,7 +1803,7 @@ $('#pFelo').onclick=()=>{try{sessionStorage.removeItem('lihatPelajar')}catch(e){
  if(location.hash!=='#pilih'){if(per==='felo'&&!lihat)location.replace('felo/');else if(!per)bukaPilih()}}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
-const APPV='2026-12-02a';
+const APPV='2026-12-02b';
 const versiCek=j=>{const v=j&&j.v;if(!v||v===APPV)return false;try{if(sessionStorage.getItem('muatSemula')===v)return false;sessionStorage.setItem('muatSemula',v)}catch(e){return false}const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());return true};
 const initSeen=()=>{SEEN=seenGet();if(!SEEN){SEEN=nowSnap();seenSet(SEEN)}};
 fetch('versi.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(versiCek).catch(()=>{});
