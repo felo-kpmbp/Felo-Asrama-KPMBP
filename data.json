@@ -8,7 +8,7 @@
   "pin": "Felo@KPMBP",
   "sesi": "Sesi 3 2026/2027",
   "syifKerja": "5.00 petang - 7.59 pagi",
-  "syifMinggu": "24 jam",
+  "syifMinggu": "8.00 pagi - 7.59 pagi esok (24 jam)",
   "onesignalAppId": "461bd678-c11b-4890-b23e-039c8216a395"
  },
  "pengumuman": [
@@ -1380,5 +1380,27 @@
  ],
  "halPulangAwal": [
   "borang/hal/p-1.jpg"
+ ],
+ "cutiUmum": [
+  {"t": "2026-12-25", "nama": "Hari Krismas"},
+  {"t": "2027-01-22", "nama": "Thaipusam"},
+  {"t": "2027-02-06", "nama": "Tahun Baru Cina"},
+  {"t": "2027-02-07", "nama": "Tahun Baru Cina (hari kedua)"},
+  {"t": "2027-02-08", "nama": "Awal Ramadan / cuti Tahun Baru Cina"},
+  {"t": "2027-03-10", "nama": "Hari Raya Aidilfitri"},
+  {"t": "2027-03-11", "nama": "Hari Raya Aidilfitri (hari kedua)"},
+  {"t": "2027-03-23", "nama": "Hari Keputeraan Sultan Johor"},
+  {"t": "2027-05-01", "nama": "Hari Pekerja"},
+  {"t": "2027-05-17", "nama": "Hari Raya Aidiladha"},
+  {"t": "2027-05-20", "nama": "Hari Wesak"},
+  {"t": "2027-06-06", "nama": "Awal Muharram"},
+  {"t": "2027-06-07", "nama": "Hari Keputeraan YDP Agong / cuti Awal Muharram"},
+  {"t": "2027-07-10", "nama": "Hari Hol Almarhum Sultan Iskandar"},
+  {"t": "2027-08-15", "nama": "Maulidur Rasul"},
+  {"t": "2027-08-16", "nama": "Cuti Maulidur Rasul"},
+  {"t": "2027-08-31", "nama": "Hari Kebangsaan"},
+  {"t": "2027-09-16", "nama": "Hari Malaysia"},
+  {"t": "2027-10-28", "nama": "Deepavali"},
+  {"t": "2027-12-25", "nama": "Hari Krismas"}
  ]
 }
