@@ -1601,7 +1601,9 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
 const today=()=>new Date();
 const dutyOn=d=>{const m=D.jadual[`${d.getFullYear()}-${pad(d.getMonth()+1)}`];return m?m[d.getDate()-1]:null};
-const activeAnn=()=>{const t=ymd(today());return D.pengumuman.filter(a=>!a.tamat||a.tamat>=t).sort((a,b)=>b.tarikh.localeCompare(a.tarikh)||(b.pin-a.pin))};
+const ANN_HARI=7;
+const annEnd=a=>{const d=new Date((a.tarikh||'')+'T00:00');if(isNaN(d))return a.tamat||'9999-12-31';d.setDate(d.getDate()+ANN_HARI-1);const m=ymd(d);return a.tamat&&a.tamat<m?a.tamat:m};
+const activeAnn=()=>{const t=ymd(today());return D.pengumuman.filter(a=>annEnd(a)>=t).sort((a,b)=>b.tarikh.localeCompare(a.tarikh)||(b.pin-a.pin))};
 const sig=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return String(h)};
 const seenGet=()=>{try{return JSON.parse(store.get('dilihat')||'null')}catch(e){return null}};
 const seenSet=o=>store.set('dilihat',JSON.stringify(o));
@@ -1643,11 +1645,11 @@ V.pengumuman=()=>{annNew=baru().ann;return `<section class="card"><div class="tt
  <div id="al"></div></section>`};
 const annList=q=>{q=(q||'').trim().toLowerCase();const td=ymd(today());
  let a=[...D.pengumuman].sort((x,y)=>y.tarikh.localeCompare(x.tarikh)||(y.pin-x.pin));
- if(annF==='aktif')a=a.filter(x=>!x.tamat||x.tamat>=td);if(annF==='arkib')a=a.filter(x=>x.tamat&&x.tamat<td);
+ if(annF==='aktif')a=a.filter(x=>annEnd(x)>=td);if(annF==='arkib')a=a.filter(x=>annEnd(x)<td);
  if(q)a=a.filter(x=>(x.tajuk+' '+x.isi).toLowerCase().includes(q));
  if(!a.length)return '<p class="mute">Tiada pengumuman sepadan.</p>';
  let h='',cur='';for(const x of a){const [y,m]=x.tarikh.split('-');const g=`${BLN[m-1]} ${y}`;if(g!==cur){cur=g;h+=`<h3 class="grp">${g}</h3>`}
-  h+=annHtml(x).replace('<span class="mute">',(x.tamat&&x.tamat<td)?'<span class="chip tamat">Tamat</span><span class="mute">':'<span class="mute">')}
+  h+=annHtml(x).replace('<span class="mute">',(annEnd(x)<td)?'<span class="chip tamat">Tamat</span><span class="mute">':'<span class="mute">')}
  return h};
 V.felo=()=>{const k=D.felo.filter(f=>/ketua/i.test(f.jawatan)),o=D.felo.filter(f=>!/ketua/i.test(f.jawatan));
  return `<section class="card"><div class="ttl"><h2>Barisan felo asrama</h2><span class="mute">${D.felo.length} orang felo</span></div>
@@ -1716,9 +1718,9 @@ V.admin=()=>{if(!adm)return `<section class="card" style="max-width:440px"><div 
 const AB={};
 AB.umum=()=>`<div class="two">${field('i_sesi','Sesi',D.info.sesi||'')}${field('i_os','OneSignal App ID (notifikasi)',D.info.onesignalAppId||'')}${field('i_sk','Waktu bertugas Isnin - Jumaat',D.info.syifKerja||'')}${field('i_sm','Waktu bertugas Sabtu - Ahad',D.info.syifMinggu||'')}${field('i_pin','PIN panel (tukar)',D.info.pin)}${field('l_aduan','Pautan borang aduan kerosakan',D.pautan.aduan,'url')}${field('l_keluar','Pautan borang keluar asrama',D.pautan.keluar,'url')}${field('l_mb','Pautan borang maklum balas',D.pautan.maklumbalas,'url')}${field('l_kl','Pautan borang e-Klinik',D.pautan.klinik||'','url')}${field('l_pa','Pautan borang pulang bermalam awal',D.pautan.pulangAwal||'','text')}</div>
  <label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="i_contoh" ${D.info.contoh?'checked':''}> Papar nota "data contoh"</label><button class="btn pri" id="s_umum">Simpan</button>`;
-AB.ann=()=>`<form id="af"><input type="hidden" id="a_id"><div class="two">${field('a_tajuk','Tajuk','')}<div class="fld"><label for="a_tahap">Tahap</label><select id="a_tahap"><option value="info">Makluman</option><option value="amaran">Amaran</option><option value="penting">Penting (popup kepada pelajar)</option></select></div>${field('a_tarikh','Tarikh',ymd(today()),'date')}${field('a_tamat','Tamat paparan',ymd(new Date(Date.now()+7*864e5)),'date')}</div>
+AB.ann=()=>`<form id="af"><input type="hidden" id="a_id"><div class="two">${field('a_tajuk','Tajuk','')}<div class="fld"><label for="a_tahap">Tahap</label><select id="a_tahap"><option value="info">Makluman</option><option value="amaran">Amaran</option><option value="penting">Penting (popup kepada pelajar)</option></select></div>${field('a_tarikh','Tarikh',ymd(today()),'date')}${field('a_tamat','Tamat paparan (maksimum 7 hari)',ymd(new Date(Date.now()+(ANN_HARI-1)*864e5)),'date')}</div>
  <div class="fld"><label for="a_isi">Isi pengumuman</label><textarea id="a_isi"></textarea></div><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="a_pin"> Utamakan (di atas pengumuman lain pada tarikh yang sama)</label><button class="btn pri" type="submit">Simpan pengumuman</button> <button class="btn" type="reset">Kosongkan</button></form>
- <h3 style="font-size:18px;margin:18px 0 8px">Semua pengumuman</h3>${D.pengumuman.map(a=>`<div class="ann ${esc(a.tahap)}"><b>${esc(a.tajuk)}</b> <span class="mute">${fmt(a.tarikh)} hingga ${fmt(a.tamat)}</span><div class="acts"><button class="btn sm" data-ae="${esc(a.id)}">Sunting</button><button class="btn sm" data-ad="${esc(a.id)}">Padam</button></div></div>`).join('')||'<p class="mute">Tiada.</p>'}`;
+ <h3 style="font-size:18px;margin:18px 0 8px">Semua pengumuman</h3>${D.pengumuman.map(a=>`<div class="ann ${esc(a.tahap)}"><b>${esc(a.tajuk)}</b> <span class="mute">${fmt(a.tarikh)} hingga ${fmt(annEnd(a))}</span><div class="acts"><button class="btn sm" data-ae="${esc(a.id)}">Sunting</button><button class="btn sm" data-ad="${esc(a.id)}">Padam</button></div></div>`).join('')||'<p class="mute">Tiada.</p>'}`;
 AB.jad=()=>{const keys=Object.keys(D.jadual).sort();if(!am)am=keys[keys.length-1];const m=D.jadual[am]||[];const [y,mo]=am.split('-').map(Number);const opt=s=>`<option value="">-</option>`+D.felo.map(f=>`<option value="${f.id}" ${f.id===s?'selected':''}>${esc(nm(f))}</option>`).join('');
  return `<div class="two"><div class="fld"><label for="j_m">Bulan untuk disunting</label><select id="j_m">${keys.map(k=>`<option ${k===am?'selected':''}>${k}</option>`).join('')}</select></div><div class="fld"><label for="j_new">Tambah bulan baharu</label><div class="acts" style="margin:0"><input type="month" id="j_new" style="flex:1"><button class="btn" id="j_add">Tambah</button></div></div></div>
  <div class="acts" style="margin-bottom:12px"><button class="btn" id="j_auto">Isi automatik (giliran duty/standby lelaki-perempuan)</button><button class="btn" id="j_del">Padam bulan ini</button></div>
@@ -1754,7 +1756,7 @@ function bindAdmin(){
  const ab=$('#ab');
  if(atab==='umum')$('#s_umum').onclick=()=>{D.info.sesi=$('#i_sesi').value;D.info.onesignalAppId=$('#i_os').value.trim();D.info.syifKerja=$('#i_sk').value;D.info.syifMinggu=$('#i_sm').value;D.info.pin=$('#i_pin').value||D.info.pin;D.pautan.aduan=$('#l_aduan').value.trim();D.pautan.keluar=$('#l_keluar').value.trim();D.pautan.maklumbalas=$('#l_mb').value.trim();D.pautan.klinik=$('#l_kl').value.trim();D.pautan.pulangAwal=$('#l_pa').value.trim();D.info.contoh=$('#i_contoh').checked;dirty();toast('Disimpan')};
  if(atab==='ann'){const fill=a=>{$('#a_id').value=a.id;$('#a_tajuk').value=a.tajuk;$('#a_tahap').value=a.tahap;$('#a_tarikh').value=a.tarikh;$('#a_tamat').value=a.tamat;$('#a_isi').value=a.isi;$('#a_pin').checked=!!a.pin;$('#a_tajuk').focus()};
-  $('#af').onsubmit=e=>{e.preventDefault();const t=$('#a_tajuk').value.trim();if(!t){toast('Tajuk diperlukan');return}const o={id:$('#a_id').value||'p'+Date.now(),tajuk:t,tahap:$('#a_tahap').value,tarikh:$('#a_tarikh').value,tamat:$('#a_tamat').value,isi:$('#a_isi').value.trim(),pin:$('#a_pin').checked};const i=D.pengumuman.findIndex(a=>a.id===o.id);if(i>=0)D.pengumuman[i]=o;else D.pengumuman.unshift(o);dirty();render();toast('Pengumuman disimpan')};
+  $('#af').onsubmit=e=>{e.preventDefault();const t=$('#a_tajuk').value.trim();if(!t){toast('Tajuk diperlukan');return}const o={id:$('#a_id').value||'p'+Date.now(),tajuk:t,tahap:$('#a_tahap').value,tarikh:$('#a_tarikh').value,tamat:$('#a_tamat').value,isi:$('#a_isi').value.trim(),pin:$('#a_pin').checked};o.tamat=annEnd(o);const i=D.pengumuman.findIndex(a=>a.id===o.id);if(i>=0)D.pengumuman[i]=o;else D.pengumuman.unshift(o);dirty();render();toast('Pengumuman disimpan')};
   ab.querySelectorAll('[data-ae]').forEach(b=>b.onclick=()=>fill(D.pengumuman.find(a=>a.id===b.dataset.ae)));
   ab.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{if(b.dataset.c){D.pengumuman=D.pengumuman.filter(a=>a.id!==b.dataset.ad);dirty();render();toast('Dipadam')}else{b.dataset.c=1;b.textContent='Tekan lagi untuk padam'}})}
  if(atab==='jad'){$('#j_m').onchange=e=>{am=e.target.value;render()};
@@ -1781,7 +1783,7 @@ const pushCard=()=>{if(!D.info.onesignalAppId)return '';
  const on=OS.Notifications.permission&&OS.User.PushSubscription.optedIn;
  return on?`<section class="card notif on"><h3>🔔 Notifikasi aktif</h3><p class="mute">Anda akan menerima notifikasi apabila jadual atau pengumuman baharu dikeluarkan.</p></section>`:`<section class="card notif"><h3>Terima notifikasi jadual baharu</h3><p class="mute">Dapatkan makluman terus ke telefon apabila jadual felo atau pengumuman penting dikeluarkan.</p><button class="btn pri" id="pushOn">Hidupkan notifikasi</button></section>`};
 document.addEventListener('click',async e=>{if(e.target.id!=='pushOn'||!OS)return;try{await OS.Notifications.requestPermission();if(OS.Notifications.permission)await OS.User.PushSubscription.optIn();render();toast(OS.Notifications.permission?'Notifikasi dihidupkan':'Notifikasi tidak dibenarkan')}catch(err){toast('Tidak dapat menghidupkan notifikasi')}});
-function popup(){if(location.hash==='#admin'||!$('#pilih').hidden)return;const t=ymd(today());const p=D.pengumuman.find(a=>a.tahap==='penting'&&(!a.tamat||a.tamat>=t));if(!p||store.get('lihat_'+p.id))return;
+function popup(){if(location.hash==='#admin'||!$('#pilih').hidden)return;const t=ymd(today());const p=D.pengumuman.find(a=>a.tahap==='penting'&&annEnd(a)>=t);if(!p||store.get('lihat_'+p.id))return;
  $('#mbody').innerHTML=`<span class="chip penting">Pengumuman penting</span><h2 id="mt" style="font-size:24px;margin:10px 0 8px">${esc(p.tajuk)}</h2><p>${esc(p.isi)}</p><p class="mute">${fmt(p.tarikh)}</p><button class="btn pri" id="mok">Saya faham</button>`;
  $('#modal').classList.add('open');const c=()=>{store.set('lihat_'+p.id,'1');$('#modal').classList.remove('open')};$('#mok').onclick=c;$('#mok').focus();$('#modal').onclick=e=>{if(e.target.id==='modal')c()};document.addEventListener('keydown',e=>{if(e.key==='Escape')c()},{once:true})}
 document.addEventListener('click',e=>{const p=e.target.closest('#calbox button.pill[data-fid]');if(!p)return;const f=F(p.dataset.fid);if(!f)return;
