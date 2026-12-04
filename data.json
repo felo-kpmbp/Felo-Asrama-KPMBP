@@ -1219,6 +1219,10 @@
   {
    "nama": "Unit Asrama: En. Mohamad Rizuan",
    "telefon": "013-7040211"
+  },
+  {
+   "nama": "Unit Teknikal: En. Muhamad Ikhsan",
+   "telefon": "013-9970981"
   }
  ],
  "faq": [
@@ -1266,6 +1270,12 @@
    "nama": "En. Mohamad Rizuan",
    "telefon": "013-7040211",
    "foto": "foto/U03.jpg"
+  },
+  {
+   "nama": "En. Muhamad Ikhsan",
+   "telefon": "013-9970981",
+   "foto": "foto/U04.jpg",
+   "unit": "Unit Teknikal"
   }
  ],
  "klinik": {
