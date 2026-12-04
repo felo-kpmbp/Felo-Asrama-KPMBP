@@ -1215,6 +1215,10 @@
   {
    "nama": "Unit Asrama: En. Sufi",
    "telefon": "017-7102351"
+  },
+  {
+   "nama": "Unit Asrama: En. Mohamad Rizuan",
+   "telefon": "013-7040211"
   }
  ],
  "faq": [
@@ -1257,6 +1261,11 @@
    "nama": "En. Sufi",
    "telefon": "017-7102351",
    "foto": "foto/U02.jpg"
+  },
+  {
+   "nama": "En. Mohamad Rizuan",
+   "telefon": "013-7040211",
+   "foto": "foto/U03.jpg"
   }
  ],
  "klinik": {
